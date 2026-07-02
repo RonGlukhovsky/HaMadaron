@@ -1111,6 +1111,9 @@
                     <option value="spiral-out">ספירלה לא יציבה ($\alpha > 0$)</option>
                     <option value="center">מרכז (ע״ע מדומים טהורים, $\alpha=0$)</option>
                 </select>
+                <div id="phaseInfoBox" class="w-full bg-slate-50 dark:bg-slate-900/50 p-4 rounded-lg border border-slate-200 dark:border-slate-700 mb-4 text-center text-sm text-slate-800 dark:text-slate-200 min-h-[80px] flex flex-col justify-center transition-colors">
+                    <p id="phaseInfoText" class="font-bold">טוען נתונים...</p>
+                </div>
                 <div class="chart-container rounded border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-900 shadow-inner w-full flex justify-center items-center p-2">
                     <canvas id="phaseChart"></canvas>
                 </div>
@@ -1458,13 +1461,12 @@
         const tickColor = isDark ? '#94a3b8' : '#64748b';
         
         let datasets = [];
+        let infoText = ""; // משתנה שיחזיק את הטקסט המתמטי
         
-        // פונקציית עזר לייצור מסלול בודד מתנאי התחלה
         const addTrajectory = (fx, fy, tMin, tMax, step = 0.05) => {
             let data = [];
             for (let t = tMin; t <= tMax; t += step) {
                 let x = fx(t), y = fy(t);
-                // חותכים נקודות שבורחות רחוק מדי כדי שהגרף יישאר אסתטי
                 if (Math.abs(x) > 6 || Math.abs(y) > 6) continue;
                 data.push({x: x, y: y});
             }
@@ -1476,26 +1478,29 @@
             }
         };
 
-        // הוספת וקטורים עצמיים (אסימפטוטות) עבור אוכף וצמתים
         const addEigenvector = (xRatio, yRatio) => {
             datasets.push({
-                data: [{x: -xRatio*5, y: -yRatio*5}, {x: xRatio*5, y: yRatio*5}],
-                borderColor: isDark ? '#ef4444' : '#dc2626', // אדום לזיהוי קל
+                data: [{x: -xRatio*6, y: -yRatio*6}, {x: xRatio*6, y: yRatio*6}],
+                borderColor: isDark ? '#ef4444' : '#dc2626', 
                 borderDash: [5, 5], showLine: true, pointRadius: 0, borderWidth: 2
             });
         };
 
-        // בניית המסלולים בהתאם לסוג
+        // בניית המסלולים וכתיבת המידע המתמטי
         if (type === 'saddle') {
-            addEigenvector(1, 0); // ציר X
-            addEigenvector(0, 1); // ציר Y
-            for (let c1 of [-2, -1, 1, 2]) {
-                for (let c2 of [-2, -1, 1, 2]) {
-                    addTrajectory(t => c1 * Math.exp(t), t => c2 * Math.exp(-t), -3, 3);
+            infoText = "מערכת לדוגמה: $A = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix} \\implies \\lambda_{1,2} = \\pm 1$<br>הווקטורים העצמיים כאן הם אלכסוניים: $(1,1)$ ו-$(1,-1)$";
+            addEigenvector(1, 1);  // אלכסון ראשי
+            addEigenvector(1, -1); // אלכסון משני
+            // בניית האוכף מהקומבינציה הלינארית של הווקטורים העצמיים
+            for (let c1 of [-1.5, -0.5, 0.5, 1.5]) {
+                for (let c2 of [-1.5, -0.5, 0.5, 1.5]) {
+                    addTrajectory(t => c1 * Math.exp(t) + c2 * Math.exp(-t), 
+                                  t => c1 * Math.exp(t) - c2 * Math.exp(-t), -2.5, 2.5);
                 }
             }
         } 
         else if (type === 'node-stable') {
+            infoText = "מערכת לדוגמה: $A = \\begin{pmatrix} -1 & 0 \\\\ 0 & -2 \\end{pmatrix} \\implies \\lambda_1 = -1, \\lambda_2 = -2$<br>המסלולים נשאבים לראשית ומשיקים לווקטור העצמי של $\\lambda=-1$ (ציר X)";
             addEigenvector(1, 0); 
             addEigenvector(0, 1);
             for (let angle = 0; angle < 2 * Math.PI; angle += Math.PI / 6) {
@@ -1504,6 +1509,7 @@
             }
         }
         else if (type === 'node-unstable') {
+            infoText = "מערכת לדוגמה: $A = \\begin{pmatrix} 1 & 0 \\\\ 0 & 2 \\end{pmatrix} \\implies \\lambda_1 = 1, \\lambda_2 = 2$<br>המסלולים בורחים מהראשית לאינסוף (כיוון ההתקדמות משיק לציר X)";
             addEigenvector(1, 0); 
             addEigenvector(0, 1);
             for (let angle = 0; angle < 2 * Math.PI; angle += Math.PI / 6) {
@@ -1512,7 +1518,8 @@
             }
         }
         else if (type === 'degenerate-unstable') {
-            addEigenvector(1, 0); // רק וקטור עצמי אחד
+            infoText = "מערכת לדוגמה: $A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix} \\implies \\lambda = 1$<br>ע\"ע יחיד מריבוי כפול, אך קיים רק וקטור עצמי אחד $(1,0)$. נוצרת תבנית S שבורחת החוצה.";
+            addEigenvector(1, 0); 
             for (let c1 of [-2, 0, 2]) {
                 for (let c2 of [-1.5, -0.5, 0.5, 1.5]) {
                     addTrajectory(t => (c1 + c2 * t) * Math.exp(t), t => c2 * Math.exp(t), -5, 2);
@@ -1520,6 +1527,7 @@
             }
         }
         else if (type === 'spiral-in') {
+            infoText = "מערכת לדוגמה: $A = \\begin{pmatrix} -0.2 & -1 \\\\ 1 & -0.2 \\end{pmatrix} \\implies \\lambda = -0.2 \\pm i$<br>הרכיב הממשי ($\\alpha < 0$) מושך פנימה, והרכיב המדומה ($\\beta=1$) מסובב.";
             for (let r of [2, 4, 6, 8]) {
                 for (let phase of [0, Math.PI/2, Math.PI, 3*Math.PI/2]) {
                     addTrajectory(t => r * Math.exp(-0.2 * t) * Math.cos(t + phase), 
@@ -1528,6 +1536,7 @@
             }
         }
         else if (type === 'spiral-out') {
+            infoText = "מערכת לדוגמה: $A = \\begin{pmatrix} 0.2 & -1 \\\\ 1 & 0.2 \\end{pmatrix} \\implies \\lambda = 0.2 \\pm i$<br>הרכיב הממשי ($\\alpha > 0$) דוחף החוצה, והרכיב המדומה מסובב.";
             for (let r of [0.1, 0.5, 1]) {
                 for (let phase of [0, Math.PI/2, Math.PI, 3*Math.PI/2]) {
                     addTrajectory(t => r * Math.exp(0.2 * t) * Math.cos(t + phase), 
@@ -1536,9 +1545,17 @@
             }
         }
         else if (type === 'center') {
+            infoText = "מערכת לדוגמה: $A = \\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix} \\implies \\lambda = \\pm i$<br>אין דעיכה או גדילה ($\\alpha = 0$). נוצרים מסלולים מעגליים/אליפטיים סגורים ויציבים.";
             for (let r = 0.5; r <= 4; r += 0.5) {
                 addTrajectory(t => r * Math.cos(t), t => r * Math.sin(t), 0, 2 * Math.PI, 0.1);
             }
+        }
+
+        // עדכון טקסט ההסבר
+        const infoBox = document.getElementById('phaseInfoText');
+        if (infoBox) {
+            infoBox.innerHTML = infoText;
+            if (window.MathJax) MathJax.typesetPromise([infoBox]); // רינדור המשוואות
         }
 
         if (phaseChartInstance) phaseChartInstance.destroy();
