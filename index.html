@@ -1072,8 +1072,11 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-            <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm p-6 border border-slate-200 dark:border-slate-700 transition-colors">
+         <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm p-6 border border-slate-200 dark:border-slate-700 transition-colors">
                 <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-4 border-b border-slate-100 dark:border-slate-700 pb-2">סיווג נקודת שיווי משקל (0,0)</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">
+                    הסיווג הגיאומטרי נקבע על פי הערכים העצמיים. הערה חשובה למבחן: כאשר יש שני וקטורים עצמיים (בצומת), המסלול תמיד <strong>ישיק קרוב לראשית</strong> לווקטור העצמי שהערך העצמי שלו קרוב יותר ל-0.
+                </p>
                 <div class="overflow-x-auto">
                     <table class="styled-table min-w-full text-sm text-right border border-slate-300 dark:border-slate-600">
                         <thead class="bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-200">
@@ -1087,21 +1090,26 @@
                             <tr><td class="p-2 border border-slate-300 dark:border-slate-600" dir="ltr">$\lambda_1 > \lambda_2 > 0$</td><td class="p-2 border border-slate-300 dark:border-slate-600 font-bold">צומת (Node)</td><td class="p-2 border border-slate-300 dark:border-slate-600 text-red-600 dark:text-red-400">לא יציב</td></tr>
                             <tr><td class="p-2 border border-slate-300 dark:border-slate-600" dir="ltr">$\lambda_1 < \lambda_2 < 0$</td><td class="p-2 border border-slate-300 dark:border-slate-600 font-bold">צומת (Node)</td><td class="p-2 border border-slate-300 dark:border-slate-600 text-emerald-600 dark:text-emerald-400">יציב אסימפטוטית</td></tr>
                             <tr class="bg-slate-50 dark:bg-slate-800/50"><td class="p-2 border border-slate-300 dark:border-slate-600" dir="ltr">$\lambda_1 < 0 < \lambda_2$</td><td class="p-2 border border-slate-300 dark:border-slate-600 font-bold">אוכף (Saddle)</td><td class="p-2 border border-slate-300 dark:border-slate-600 text-red-600 dark:text-red-400 font-bold">תמיד לא יציב!</td></tr>
+                            <tr><td class="p-2 border border-slate-300 dark:border-slate-600" dir="ltr">$\lambda_1 = \lambda_2$ (וקטור עצמי יחיד)</td><td class="p-2 border border-slate-300 dark:border-slate-600 font-bold">צומת מנוון (Degenerate)</td><td class="p-2 border border-slate-300 dark:border-slate-600">יציב אסימפ' ($\lambda<0$), לא יציב ($\lambda>0$)</td></tr>
                             <tr><td class="p-2 border border-slate-300 dark:border-slate-600" dir="ltr">$\alpha \pm i\beta, \alpha > 0$</td><td class="p-2 border border-slate-300 dark:border-slate-600 font-bold">ספירלה (Spiral)</td><td class="p-2 border border-slate-300 dark:border-slate-600 text-red-600 dark:text-red-400">לא יציבה</td></tr>
                             <tr><td class="p-2 border border-slate-300 dark:border-slate-600" dir="ltr">$\alpha \pm i\beta, \alpha < 0$</td><td class="p-2 border border-slate-300 dark:border-slate-600 font-bold">ספירלה (Spiral)</td><td class="p-2 border border-slate-300 dark:border-slate-600 text-emerald-600 dark:text-emerald-400">יציבה אסימפטוטית</td></tr>
-                            <tr class="bg-blue-50 dark:bg-slate-800/50"><td class="p-2 border border-slate-300 dark:border-slate-600" dir="ltr">$\pm i\beta (\alpha=0)$</td><td class="p-2 border border-slate-300 dark:border-slate-600 font-bold">מרכז (Center)</td><td class="p-2 border border-slate-300 dark:border-slate-600 text-blue-600 dark:text-blue-400">יציב</td></tr>
+                            <tr class="bg-blue-50 dark:bg-slate-800/50"><td class="p-2 border border-slate-300 dark:border-slate-600" dir="ltr">$\pm i\beta (\alpha=0)$</td><td class="p-2 border border-slate-300 dark:border-slate-600 font-bold">מרכז (Center)</td><td class="p-2 border border-slate-300 dark:border-slate-600 text-blue-600 dark:text-blue-400">יציב (לא אסימפטוטית)</td></tr>
                         </tbody>
                     </table>
                     <p class="text-xs mt-2 text-slate-500 font-bold">טיפ זיהוי מהיר למבחן: $\det(A) = \lambda_1 \cdot \lambda_2$. אם הדטרמיננטה שלילית, זה בטוח אוכף!</p>
                 </div>
             </div>
             <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm p-6 border border-slate-200 dark:border-slate-700 transition-colors flex flex-col items-center">
-                <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-4 border-b border-slate-100 dark:border-slate-700 pb-2 w-full">תרשים פאזה דינמי (המחשה)</h3>
-                <select id="phaseType" onchange="updatePhaseChart()" class="w-full mb-4 rounded-md border-slate-300 dark:border-slate-600 dark:bg-slate-900 shadow-sm p-2 border text-slate-800 dark:text-slate-100">
+                <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-4 border-b border-slate-100 dark:border-slate-700 pb-2 w-full">תרשים פאזה דינמי (המחשה עפ"י תנאי התחלה מרובים)</h3>
+                
+                <select id="phaseType" onchange="updatePhaseChart()" class="w-full mb-4 rounded-md border-slate-300 dark:border-slate-600 dark:bg-slate-900 shadow-sm p-2 border text-slate-800 dark:text-slate-100 font-bold">
+                    <option value="saddle">אוכף / Saddle ($\lambda_1 < 0 < \lambda_2$)</option>
+                    <option value="node-stable">צומת יציב / Stable Node ($\lambda_2 < \lambda_1 < 0$)</option>
+                    <option value="node-unstable">צומת לא יציב / Unstable Node ($\lambda_1 > \lambda_2 > 0$)</option>
+                    <option value="degenerate-unstable">צומת מנוון לא יציב (חסר ו"ע, $\lambda > 0$)</option>
                     <option value="spiral-in">ספירלה יציבה אסימפטוטית ($\alpha < 0$)</option>
-                    <option value="center">מרכז יציב (ע״ע מדומים טהורים, $\alpha=0$)</option>
                     <option value="spiral-out">ספירלה לא יציבה ($\alpha > 0$)</option>
-                    <option value="saddle">אוכף ($\lambda_1 < 0 < \lambda_2$)</option>
+                    <option value="center">מרכז (ע״ע מדומים טהורים, $\alpha=0$)</option>
                 </select>
                 <div class="chart-container rounded border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-900 shadow-inner w-full flex justify-center items-center p-2">
                     <canvas id="phaseChart"></canvas>
@@ -1432,61 +1440,119 @@
     }
 
     // --- Systems: Phase Diagram ---
-    let phaseChartInstance = null;
-    function initPhaseChart() { updatePhaseChart(); }
-    function updatePhaseChart() {
+   function updatePhaseChart() {
         const phaseTypeEl = document.getElementById('phaseType');
         if(!phaseTypeEl) return;
-        const type = phaseTypeEl.value || 'spiral-in';
+        const type = phaseTypeEl.value || 'saddle';
         const canvas = document.getElementById('phaseChart');
         if(!canvas) return;
         const ctx = canvas.getContext('2d');
-        
         const isDark = document.documentElement.classList.contains('dark');
         const gridColor = isDark ? '#334155' : '#e2e8f0';
         const tickColor = isDark ? '#94a3b8' : '#64748b';
         
-        let dataPoints = [];
-        for (let t = -5; t <= 15; t += 0.1) {
-            let x, y;
-            if (type === 'spiral-in') { 
-                if(t < 0) continue;
-                x = Math.exp(-0.15 * t) * Math.cos(t); y = Math.exp(-0.15 * t) * Math.sin(t); 
-            } 
-            else if (type === 'spiral-out') { 
-                if(t < 0) continue;
-                x = Math.exp(0.15 * t) * Math.cos(t); y = Math.exp(0.15 * t) * Math.sin(t); 
-                if(Math.abs(x)>10 || Math.abs(y)>10) break; 
-            } 
-            else if (type === 'center') { 
-                if(t < 0) continue;
-                x = 2 * Math.cos(t); y = 2 * Math.sin(t); 
-            } 
-            else if (type === 'saddle') { 
-                if (t < -2.5 || t > 2.5) continue;
-                x = Math.sinh(t); 
-                y = Math.cosh(t); 
+        let datasets = [];
+        
+        // פונקציית עזר לייצור מסלול בודד מתנאי התחלה
+        const addTrajectory = (fx, fy, tMin, tMax, step = 0.05) => {
+            let data = [];
+            for (let t = tMin; t <= tMax; t += step) {
+                let x = fx(t), y = fy(t);
+                // חותכים נקודות שבורחות רחוק מדי כדי שהגרף יישאר אסתטי
+                if (Math.abs(x) > 6 || Math.abs(y) > 6) continue;
+                data.push({x: x, y: y});
             }
-            dataPoints.push({x: x, y: y});
+            if (data.length > 0) {
+                datasets.push({
+                    data: data, borderColor: '#3b82f6', backgroundColor: 'rgba(59, 130, 246, 0.5)',
+                    showLine: true, tension: 0.4, pointRadius: 0, borderWidth: 1.5
+                });
+            }
+        };
+
+        // הוספת וקטורים עצמיים (אסימפטוטות) עבור אוכף וצמתים
+        const addEigenvector = (xRatio, yRatio) => {
+            datasets.push({
+                data: [{x: -xRatio*5, y: -yRatio*5}, {x: xRatio*5, y: yRatio*5}],
+                borderColor: isDark ? '#ef4444' : '#dc2626', // אדום לזיהוי קל
+                borderDash: [5, 5], showLine: true, pointRadius: 0, borderWidth: 2
+            });
+        };
+
+        // בניית המסלולים בהתאם לסוג
+        if (type === 'saddle') {
+            addEigenvector(1, 0); // ציר X
+            addEigenvector(0, 1); // ציר Y
+            for (let c1 of [-2, -1, 1, 2]) {
+                for (let c2 of [-2, -1, 1, 2]) {
+                    addTrajectory(t => c1 * Math.exp(t), t => c2 * Math.exp(-t), -3, 3);
+                }
+            }
+        } 
+        else if (type === 'node-stable') {
+            addEigenvector(1, 0); 
+            addEigenvector(0, 1);
+            // x דועך לאט (e^-t), y דועך מהר (e^-2t) -> משיק לציר X באפס
+            for (let angle = 0; angle < 2 * Math.PI; angle += Math.PI / 6) {
+                let c1 = 4 * Math.cos(angle), c2 = 4 * Math.sin(angle);
+                addTrajectory(t => c1 * Math.exp(-t), t => c2 * Math.exp(-2 * t), -1, 4);
+            }
+        }
+        else if (type === 'node-unstable') {
+            addEigenvector(1, 0); 
+            addEigenvector(0, 1);
+            for (let angle = 0; angle < 2 * Math.PI; angle += Math.PI / 6) {
+                let c1 = 0.5 * Math.cos(angle), c2 = 0.5 * Math.sin(angle);
+                addTrajectory(t => c1 * Math.exp(t), t => c2 * Math.exp(2 * t), -4, 2);
+            }
+        }
+        else if (type === 'degenerate-unstable') {
+            addEigenvector(1, 0); // רק וקטור עצמי אחד!
+            // צומת מנוון: x = (c1+c2*t)e^t, y = c2*e^t
+            for (let c1 of [-2, 0, 2]) {
+                for (let c2 of [-1.5, -0.5, 0.5, 1.5]) {
+                    addTrajectory(t => (c1 + c2 * t) * Math.exp(t), t => c2 * Math.exp(t), -5, 2);
+                }
+            }
+        }
+        else if (type === 'spiral-in') {
+            for (let r of [2, 4, 6, 8]) {
+                for (let phase of [0, Math.PI/2, Math.PI, 3*Math.PI/2]) {
+                    addTrajectory(t => r * Math.exp(-0.2 * t) * Math.cos(t + phase), 
+                                  t => r * Math.exp(-0.2 * t) * Math.sin(t + phase), 0, 20);
+                }
+            }
+        }
+        else if (type === 'spiral-out') {
+            for (let r of [0.1, 0.5, 1]) {
+                for (let phase of [0, Math.PI/2, Math.PI, 3*Math.PI/2]) {
+                    addTrajectory(t => r * Math.exp(0.2 * t) * Math.cos(t + phase), 
+                                  t => r * Math.exp(0.2 * t) * Math.sin(t + phase), 0, 15);
+                }
+            }
+        }
+        else if (type === 'center') {
+            for (let r = 0.5; r <= 4; r += 0.5) {
+                addTrajectory(t => r * Math.cos(t), t => r * Math.sin(t), 0, 2 * Math.PI, 0.1);
+            }
         }
 
         if (phaseChartInstance) phaseChartInstance.destroy();
+        
         phaseChartInstance = new Chart(ctx, {
             type: 'scatter',
-            data: { datasets: [{ data: dataPoints, borderColor: '#3b82f6', backgroundColor: 'rgba(59, 130, 246, 0.5)', showLine: true, tension: 0.4, pointRadius: 0, borderWidth: 2 }] },
+            data: { datasets: datasets },
             options: { 
-                responsive: true, 
-                maintainAspectRatio: false, 
+                responsive: true, maintainAspectRatio: false, 
                 plugins: { legend: { display: false }, tooltip: { enabled: false } }, 
                 scales: { 
                     x: { min: -4, max: 4, grid: { color: gridColor }, ticks: { color: tickColor } }, 
                     y: { min: -4, max: 4, grid: { color: gridColor }, ticks: { color: tickColor } } 
                 }, 
-                animation: { duration: 1000 } 
+                animation: { duration: 800, easing: 'easeOutQuart' } 
             }
         });
     }
-
     // --- Slope Field Simulator ---
     let sfCanvas, sfCtx;
     const sfWidth = 600; const sfHeight = 400;
