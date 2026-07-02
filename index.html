@@ -1440,7 +1440,13 @@
     }
 
     // --- Systems: Phase Diagram ---
-   function updatePhaseChart() {
+    let phaseChartInstance = null;
+    
+    function initPhaseChart() { 
+        updatePhaseChart(); 
+    }
+
+    function updatePhaseChart() {
         const phaseTypeEl = document.getElementById('phaseType');
         if(!phaseTypeEl) return;
         const type = phaseTypeEl.value || 'saddle';
@@ -1492,7 +1498,6 @@
         else if (type === 'node-stable') {
             addEigenvector(1, 0); 
             addEigenvector(0, 1);
-            // x דועך לאט (e^-t), y דועך מהר (e^-2t) -> משיק לציר X באפס
             for (let angle = 0; angle < 2 * Math.PI; angle += Math.PI / 6) {
                 let c1 = 4 * Math.cos(angle), c2 = 4 * Math.sin(angle);
                 addTrajectory(t => c1 * Math.exp(-t), t => c2 * Math.exp(-2 * t), -1, 4);
@@ -1507,8 +1512,7 @@
             }
         }
         else if (type === 'degenerate-unstable') {
-            addEigenvector(1, 0); // רק וקטור עצמי אחד!
-            // צומת מנוון: x = (c1+c2*t)e^t, y = c2*e^t
+            addEigenvector(1, 0); // רק וקטור עצמי אחד
             for (let c1 of [-2, 0, 2]) {
                 for (let c2 of [-1.5, -0.5, 0.5, 1.5]) {
                     addTrajectory(t => (c1 + c2 * t) * Math.exp(t), t => c2 * Math.exp(t), -5, 2);
@@ -1546,8 +1550,8 @@
                 responsive: true, maintainAspectRatio: false, 
                 plugins: { legend: { display: false }, tooltip: { enabled: false } }, 
                 scales: { 
-                    x: { min: -4, max: 4, grid: { color: gridColor }, ticks: { color: tickColor } }, 
-                    y: { min: -4, max: 4, grid: { color: gridColor }, ticks: { color: tickColor } } 
+                    x: { type: 'linear', min: -4, max: 4, grid: { color: gridColor }, ticks: { color: tickColor } }, 
+                    y: { type: 'linear', min: -4, max: 4, grid: { color: gridColor }, ticks: { color: tickColor } } 
                 }, 
                 animation: { duration: 800, easing: 'easeOutQuart' } 
             }
