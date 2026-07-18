@@ -23,8 +23,14 @@
         @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;800&display=swap');
         body { font-family: 'Heebo', sans-serif; transition: background-color 0.3s ease, color 0.3s ease; }
         
-        .nav-active { border-bottom: 3px solid #bfdbfe; color: #ffffff !important; font-weight: bold; }
-        .dark .nav-active { border-bottom: 3px solid #60a5fa; color: #60a5fa !important; }
+        .nav-active { border-bottom: 3px solid #ffffff; color: #ffffff !important; font-weight: bold; background-color: rgba(255, 255, 255, 0.12); border-top-left-radius: 0.375rem; border-top-right-radius: 0.375rem; }
+        .dark .nav-active { border-bottom: 3px solid #60a5fa; color: #60a5fa !important; background-color: rgba(96, 165, 250, 0.12); }
+
+        /* Always-visible slim scrollbar on the tab row so it's clear more topics scroll into view */
+        #main-nav { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.45) transparent; }
+        #main-nav::-webkit-scrollbar { height: 6px; }
+        #main-nav::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.45); border-radius: 9999px; }
+        #main-nav::-webkit-scrollbar-track { background: transparent; }
         
         .section-content { display: none; }
         .section-content.active { display: block; animation: fadeIn 0.4s ease-in-out; }
@@ -55,9 +61,9 @@
             padding-top: 0;
             padding-bottom: 0;
         }
-        .accordion-content.expanded { 
-            max-height: 500px; 
-            opacity: 1; 
+        .accordion-content.expanded {
+            max-height: 1500px;
+            opacity: 1;
             padding-top: 0.5rem; /* מחליף את ה-py-2 של Tailwind */
             padding-bottom: 0.5rem;
             border-top: 1px solid #dbeafe; 
@@ -70,7 +76,7 @@
             body { background: white !important; color: black !important; font-size: 12pt; }
             header, footer, nav, button, .section-content#ai-assistant, #customEqContainer, select, input { display: none !important; }
             .section-content { display: block !important; page-break-after: always; }
-            .bg-blue-50, .bg-slate-50, .bg-emerald-50, .bg-indigo-50, .bg-sky-50 { 
+            .bg-blue-50, .bg-slate-50, .bg-emerald-50, .bg-indigo-50, .bg-purple-50 { 
                 background-color: transparent !important; 
                 border: 1px solid #ccc !important; 
             }
@@ -268,7 +274,7 @@
                     </div>
                 </div>
                 <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
-                    <div class="flex items-center justify-center w-8 h-8 rounded-full border-4 border-white dark:border-slate-900 bg-emerald-500 text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">2</div>
+                    <div class="flex items-center justify-center w-8 h-8 rounded-full border-4 border-white dark:border-slate-900 bg-blue-500 text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">2</div>
                     <div class="w-[calc(100%-3rem)] md:w-[calc(50%-2rem)] bg-white dark:bg-slate-900 p-3 rounded-lg shadow-sm border border-slate-200 dark:border-slate-600 relative">
                         <h4 class="font-bold text-sm text-slate-800 dark:text-slate-100">מניפולציה (הכפלה ב-$n$ או חלוקה)</h4>
                         <ul class="text-xs mt-1 list-disc list-inside text-slate-600 dark:text-slate-400">
@@ -278,14 +284,14 @@
                     </div>
                 </div>
                 <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
-                    <div class="flex items-center justify-center w-8 h-8 rounded-full border-4 border-white dark:border-slate-900 bg-amber-500 text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">3</div>
+                    <div class="flex items-center justify-center w-8 h-8 rounded-full border-4 border-white dark:border-slate-900 bg-blue-500 text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">3</div>
                     <div class="w-[calc(100%-3rem)] md:w-[calc(50%-2rem)] bg-white dark:bg-slate-900 p-3 rounded-lg shadow-sm border border-slate-200 dark:border-slate-600 relative">
                         <h4 class="font-bold text-sm text-slate-800 dark:text-slate-100">תיקון חזקות ע"י הכפלה ב-$x$</h4>
                         <p class="text-xs mt-1 text-slate-600 dark:text-slate-400">אחרי הגזירה החזקה ירדה ל-$n-1$. כדי שנוכל לגזור שוב (בשביל לקבל $n^2$), יש להכפיל את שני אגפי המשוואה ב-$x$ כדי ליישר חזרה ל-$\sum n x^n$.</p>
                     </div>
                 </div>
                 <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
-                    <div class="flex items-center justify-center w-8 h-8 rounded-full border-4 border-white dark:border-slate-900 bg-purple-500 text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">4</div>
+                    <div class="flex items-center justify-center w-8 h-8 rounded-full border-4 border-white dark:border-slate-900 bg-blue-500 text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">4</div>
                     <div class="w-[calc(100%-3rem)] md:w-[calc(50%-2rem)] bg-white dark:bg-slate-900 p-3 rounded-lg shadow-sm border border-slate-200 dark:border-slate-600 relative">
                         <h4 class="font-bold text-sm text-slate-800 dark:text-slate-100">הצבת הערך המספרי</h4>
                         <p class="text-xs mt-1 text-slate-600 dark:text-slate-400">אחרי שמרכיבים בדיוק את הפונקציה שמתארת את הטור, מציבים את הערך $x$ הנדרש (למשל $x=1/2$) בפונקציה הסגורה, ומקבלים את הסכום הרצוי.</p>
@@ -412,28 +418,28 @@
                     </div>
                 </div>
                 <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
-                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-slate-900 bg-emerald-500 text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-colors">2</div>
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-slate-900 bg-blue-500 text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-colors">2</div>
                     <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white dark:bg-slate-900 p-4 rounded-lg shadow-sm border border-slate-200 dark:border-slate-600 relative transition-colors">
                         <h4 class="font-bold text-slate-800 dark:text-slate-100 text-lg">האם לינארית / ברנולי?</h4>
                         <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">מחפשים תבנית $y' + p(x)y = q(x)y^n$. עבור $n=0$ (לינארית) $\leftarrow$ משתמשים בגורם אינטגרציה. עבור $n \neq 0,1$ (ברנולי) $\leftarrow$ מציבים $z=y^{1-n}$.</p>
                     </div>
                 </div>
                 <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
-                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-slate-900 bg-amber-500 text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-colors">3</div>
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-slate-900 bg-blue-500 text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-colors">3</div>
                     <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white dark:bg-slate-900 p-4 rounded-lg shadow-sm border border-slate-200 dark:border-slate-600 relative transition-colors">
                         <h4 class="font-bold text-slate-800 dark:text-slate-100 text-lg">האם מדויקת?</h4>
                         <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">מביאים לצורה $Pdx + Qdy = 0$. האם $P_y = Q_x$? אם לא, נבדוק האם קיים גורם אינטגרציה $\mu(x)$ או $\mu(y)$. מצאנו? $\leftarrow$ מוצאים פוטנציאל $U$.</p>
                     </div>
                 </div>
                 <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
-                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-slate-900 bg-purple-500 text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-colors">4</div>
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-slate-900 bg-blue-500 text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-colors">4</div>
                     <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white dark:bg-slate-900 p-4 rounded-lg shadow-sm border border-slate-200 dark:border-slate-600 relative transition-colors">
                         <h4 class="font-bold text-slate-800 dark:text-slate-100 text-lg">הומוגנית או הצבה לינארית?</h4>
                         <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">תלויה רק ביחס $y/x$? $\leftarrow$ נציב $v=y/x$. מורכבת ממנת ישרים? $\leftarrow$ נעשה הזזת צירים לנקודת החיתוך או נציב $z=ax+by+c$.</p>
                     </div>
                 </div>
                 <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
-                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-slate-900 bg-red-500 text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-colors">5</div>
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-slate-900 bg-blue-500 text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-colors">5</div>
                     <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white dark:bg-slate-900 p-4 rounded-lg shadow-sm border border-slate-200 dark:border-slate-600 relative transition-colors">
                         <h4 class="font-bold text-slate-800 dark:text-slate-100 text-lg">טריק אחרון: קשה לחלץ את $y$?</h4>
                         <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">ה-$y$ תקוע בתוך $\sin$ או במכנה אך $x$ חופשי? $\leftarrow$ נחליף תפקידים $x \leftrightarrow y$ ונפתור כמשוואה לינארית עבור $x(y)$.</p>
@@ -583,21 +589,21 @@
                     </div>
                 </div>
                 <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
-                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-slate-900 bg-emerald-500 text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-colors">2</div>
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-slate-900 bg-blue-500 text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-colors">2</div>
                     <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white dark:bg-slate-900 p-4 rounded-lg shadow-sm border border-slate-200 dark:border-slate-600 relative transition-colors">
                         <h4 class="font-bold text-slate-800 dark:text-slate-100 text-lg">תחומי עלייה וירידה (מגמה)</h4>
                         <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">מחלקים את המישור לאזורים בעזרת הנולקלינות. בודקים נקודה בכל אזור כדי לדעת אם $y'>0$ (הפתרון עולה) או $y'<0$ (הפתרון יורד).</p>
                     </div>
                 </div>
                 <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
-                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-slate-900 bg-purple-500 text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-colors">3</div>
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-slate-900 bg-blue-500 text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-colors">3</div>
                     <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white dark:bg-slate-900 p-4 rounded-lg shadow-sm border border-slate-200 dark:border-slate-600 relative transition-colors">
                         <h4 class="font-bold text-slate-800 dark:text-slate-100 text-lg">בדיקת קעירות (אופציונלי)</h4>
                         <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">כדי לדייק בשרטוט, גוזרים פעם שנייה בנגזרת סתומה: $y'' = f_x + f_y \cdot y'$. משווים לאפס למציאת קווי פיתול, ובודקים סימן לקביעת קעירות.</p>
                     </div>
                 </div>
                 <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
-                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-slate-900 bg-red-500 text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-colors">4</div>
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-slate-900 bg-blue-500 text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-colors">4</div>
                     <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white dark:bg-slate-900 p-4 rounded-lg shadow-sm border border-slate-200 dark:border-slate-600 relative transition-colors">
                         <h4 class="font-bold text-slate-800 dark:text-slate-100 text-lg">שרטוט המסלול מתנאי ההתחלה</h4>
                         <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">מציבים את תנאי ההתחלה $(x_0, y_0)$ ומציירים את העקומה עם כיוון החצים. חשוב לזכור: מסלולים לרוב לא נחתכים אחד עם השני (עקב משפט קיום ויחידות).</p>
@@ -747,14 +753,14 @@
                     </div>
                 </div>
                 <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
-                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-slate-900 bg-emerald-500 text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-colors">2</div>
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-slate-900 bg-blue-500 text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-colors">2</div>
                     <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white dark:bg-slate-900 p-4 rounded-lg shadow-sm border border-slate-200 dark:border-slate-600 relative transition-colors">
                         <h4 class="font-bold text-slate-800 dark:text-slate-100 text-lg">מציאת הפתרון ההומוגני ($y_h$)</h4>
                         <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">מקדמים קבועים? $\leftarrow$ נשתמש ב<strong class="text-emerald-600 dark:text-emerald-400">פולינום אופייני</strong>. מקדמים מהצורה $ax^n$? $\leftarrow$ נזהה כ<strong class="text-emerald-600 dark:text-emerald-400">משוואת אוילר</strong> ונמיר למקדמים קבועים.</p>
                     </div>
                 </div>
                 <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
-                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-slate-900 bg-purple-500 text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-colors">3</div>
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-slate-900 bg-blue-500 text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-colors">3</div>
                     <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white dark:bg-slate-900 p-4 rounded-lg shadow-sm border border-slate-200 dark:border-slate-600 relative transition-colors">
                         <h4 class="font-bold text-slate-800 dark:text-slate-100 text-lg">מציאת הפתרון הפרטי ($y_p$)</h4>
                         <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">פונקציית עירור \"יפה\" (אקספוננט/פולינום/סינוס)? $\leftarrow$ <strong class="text-purple-600 dark:text-purple-400">שיטת הניחוש</strong> או קושי. פונקציה מסובכת או מקדמים משתנים? $\leftarrow$ <strong class="text-purple-600 dark:text-purple-400">וריאציית הפרמטרים</strong>.</p>
@@ -770,27 +776,27 @@
         </h3>
         
         <!-- VISUAL EXPLANATION: How to build the Wronskian -->
-        <div class="bg-sky-50 dark:bg-sky-900/20 border-r-4 border-sky-500 p-4 rounded-l-lg mb-6 shadow-sm">
-            <h4 class="font-bold text-sky-900 dark:text-sky-300 mb-2 flex items-center gap-2">
+        <div class="bg-blue-50 dark:bg-blue-900/20 border-r-4 border-blue-500 p-4 rounded-l-lg mb-6 shadow-sm">
+            <h4 class="font-bold text-blue-900 dark:text-blue-300 mb-2 flex items-center gap-2">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                 איך בונים את מטריצת הוורונסקיאן?
             </h4>
-            <p class="text-sm text-sky-800 dark:text-sky-200 mb-2">
+            <p class="text-sm text-blue-800 dark:text-blue-200 mb-2">
                 הרבה סטודנטים מתבלבלים בסדר ההצבה. הוורונסקיאן הוא דטרמיננטה שבנויה מפתרונות הבסיס והנגזרות שלהם.
                 הכלל פשוט: <strong class="font-black underline">כל פונקציה מקבלת עמודה משלה</strong>, ו<strong class="font-black underline">כל שורה יורדת בדרגת גזירה</strong>.
             </p>
             <div class="flex flex-col md:flex-row gap-4 items-center justify-center mt-3">
-                <div class="bg-white dark:bg-slate-800 p-3 rounded shadow text-center text-sm border border-sky-200 dark:border-sky-800">
-                    <span class="block font-bold text-sky-700 dark:text-sky-400 mb-1">עבור 2 פתרונות ($y_1, y_2$):</span>
+                <div class="bg-white dark:bg-slate-800 p-3 rounded shadow text-center text-sm border border-blue-200 dark:border-blue-800">
+                    <span class="block font-bold text-blue-700 dark:text-blue-400 mb-1">עבור 2 פתרונות ($y_1, y_2$):</span>
                     $$W = \det \begin{pmatrix} y_1 & y_2 \\ y_1' & y_2' \end{pmatrix}$$
                 </div>
-                <div class="hidden md:block text-2xl text-sky-400">➜</div>
-                <div class="bg-white dark:bg-slate-800 p-3 rounded shadow text-center text-sm border border-sky-200 dark:border-sky-800">
-                    <span class="block font-bold text-sky-700 dark:text-sky-400 mb-1">עבור 3 פתרונות ($y_1, y_2, y_3$):</span>
+                <div class="hidden md:block text-2xl text-blue-400">➜</div>
+                <div class="bg-white dark:bg-slate-800 p-3 rounded shadow text-center text-sm border border-blue-200 dark:border-blue-800">
+                    <span class="block font-bold text-blue-700 dark:text-blue-400 mb-1">עבור 3 פתרונות ($y_1, y_2, y_3$):</span>
                     $$W = \det \begin{pmatrix} y_1 & y_2 & y_3 \\ y_1' & y_2' & y_3' \\ y_1'' & y_2'' & y_3'' \end{pmatrix}$$
                 </div>
             </div>
-            <p class="text-xs text-sky-700 dark:text-sky-300 mt-3 text-center">אם $W \neq 0$ בנקודה אחת, הפתרונות הם בלתי תלויים לינארית (מהווים בסיס).</p>
+            <p class="text-xs text-blue-700 dark:text-blue-300 mt-3 text-center">אם $W \neq 0$ בנקודה אחת, הפתרונות הם בלתי תלויים לינארית (מהווים בסיס).</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
@@ -1051,14 +1057,14 @@
                     </div>
                 </div>
                 <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
-                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-slate-900 bg-emerald-500 text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-colors">2</div>
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-slate-900 bg-blue-500 text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-colors">2</div>
                     <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white dark:bg-slate-900 p-4 rounded-lg shadow-sm border border-slate-200 dark:border-slate-600 relative transition-colors">
                         <h4 class="font-bold text-slate-800 dark:text-slate-100 text-lg">המטריצה היסודית $\Phi(t)$</h4>
                         <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">מסדרים את הפתרונות ההומוגניים הבלתי-תלויים $\vec{x}_1, \vec{x}_2$ כעמודות במטריצה אחת. הפתרון ההומוגני הכולל הוא $\vec{x}_h(t) = \Phi(t)\vec{C}$.</p>
                     </div>
                 </div>
                 <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
-                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-slate-900 bg-purple-500 text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-colors">3</div>
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-slate-900 bg-blue-500 text-white font-bold shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-colors">3</div>
                     <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white dark:bg-slate-900 p-4 rounded-lg shadow-sm border border-slate-200 dark:border-slate-600 relative transition-colors">
                         <h4 class="font-bold text-slate-800 dark:text-slate-100 text-lg">וריאציית הפרמטרים (אי-הומוגני)</h4>
                         <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">אם יש אילוץ $\vec{b}(t)$, הפתרון הפרטי מחושב ע"י נוסחת וריאציית הפרמטרים למערכות: $\vec{x}_p(t) = \Phi(t) \int \Phi^{-1}(t)\vec{b}(t) dt$.</p>
