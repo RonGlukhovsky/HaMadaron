@@ -1073,6 +1073,33 @@
             </div>
         </div>
 
+        <!-- SDP: Finding eigenvalues & eigenvectors (diagonalization) -->
+        <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm p-6 border border-slate-200 dark:border-slate-700 mb-8 transition-colors">
+            <h3 class="text-xl font-bold text-blue-800 dark:text-blue-400 mb-4 border-b border-slate-100 dark:border-slate-700 pb-2">סד״פ: מציאת ערכים ווקטורים עצמיים (לכסינות)</h3>
+            <p class="text-sm text-slate-700 dark:text-slate-300 mb-4">הצעד הראשון בכל מערכת הומוגנית $\vec{x}' = A\vec{x}$: להפיק את ה-$\lambda$-ים ואת ה-$\vec{v}$-ים שמהם בונים את הפתרון.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                <div class="bg-slate-50 dark:bg-slate-900/50 p-4 rounded border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-slate-200">
+                    <span class="font-bold text-blue-600 dark:text-blue-400 block mb-2">1. פולינום אופייני $\Leftarrow$ ע"ע</span>
+                    פותרים $\det(A-\lambda I)=0$. קיצור ל-$2\times2$:
+                    $$\lambda^2 - \operatorname{tr}(A)\,\lambda + \det(A) = 0$$
+                    כאשר $\operatorname{tr}(A)=a+d$ ו-$\det(A)=ad-bc$. השורשים הם הערכים העצמיים.
+                </div>
+                <div class="bg-slate-50 dark:bg-slate-900/50 p-4 rounded border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-slate-200">
+                    <span class="font-bold text-blue-600 dark:text-blue-400 block mb-2">2. וקטור עצמי לכל $\lambda$</span>
+                    פותרים $(A-\lambda I)\vec{v}=\vec{0}$. שתי השורות תלויות — לוקחים שורה אחת. טריק $2\times2$: מהשורה $(a-\lambda)v_1 + b\,v_2 = 0$ מקבלים ישירות $\vec{v} = (b,\ \lambda - a)$.
+                    <span class="block mt-2 text-xs text-slate-500 dark:text-slate-400" dir="ltr">$\begin{pmatrix}1&-2\\2&-4\end{pmatrix}:\ v_1-2v_2=0 \Rightarrow \vec{v}=(2,1)$</span>
+                </div>
+                <div class="bg-slate-50 dark:bg-slate-900/50 p-4 rounded border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-slate-200">
+                    <span class="font-bold text-blue-600 dark:text-blue-400 block mb-2">3. פתרון כללי (לכסינה)</span>
+                    אם יש בסיס מלא של ו"ע, הפתרון הוא צירוף של "פתרונות ישרים":
+                    $$\vec{x} = c_1\vec{v}_1 e^{\lambda_1 t} + \cdots + c_n\vec{v}_n e^{\lambda_n t}$$
+                </div>
+            </div>
+            <div class="bg-amber-50 dark:bg-amber-900/20 border-r-4 border-amber-400 p-3 rounded-l-lg mt-4 text-sm text-amber-900 dark:text-amber-200">
+                <strong>קריטריון הלכסינות (ר"א = ר"ג):</strong> המטריצה לכסינה $\iff$ לכל ע"ע הריבוי האלגברי (כמה פעמים הוא שורש) שווה לריבוי הגיאומטרי (כמה ו"ע בת"ל יש לו). ע"ע פשוטים $\Leftarrow$ תמיד לכסינה. ע"ע כפול: אם יש לו <strong>שני</strong> ו"ע בת"ל $\Leftarrow$ לכסינה (צומת-כוכב); אם רק <strong>אחד</strong> $\Leftarrow$ <strong>לא</strong> לכסינה, וצריך וקטור עצמי מוכלל (ראו "מקרים מיוחדים").
+            </div>
+        </div>
+
         <!-- Details on Eigenvalues -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
             <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm p-6 border border-slate-200 dark:border-slate-700 transition-colors">
@@ -1145,6 +1172,7 @@
                             <tr><td class="p-2 border border-slate-300 dark:border-slate-600" dir="ltr">$\lambda_1 > \lambda_2 > 0$</td><td class="p-2 border border-slate-300 dark:border-slate-600 font-bold">צומת (Node)</td><td class="p-2 border border-slate-300 dark:border-slate-600 text-red-600 dark:text-red-400">לא יציב</td></tr>
                             <tr><td class="p-2 border border-slate-300 dark:border-slate-600" dir="ltr">$\lambda_1 < \lambda_2 < 0$</td><td class="p-2 border border-slate-300 dark:border-slate-600 font-bold">צומת (Node)</td><td class="p-2 border border-slate-300 dark:border-slate-600 text-emerald-600 dark:text-emerald-400">יציב אסימפטוטית</td></tr>
                             <tr class="bg-slate-50 dark:bg-slate-800/50"><td class="p-2 border border-slate-300 dark:border-slate-600" dir="ltr">$\lambda_1 < 0 < \lambda_2$</td><td class="p-2 border border-slate-300 dark:border-slate-600 font-bold">אוכף (Saddle)</td><td class="p-2 border border-slate-300 dark:border-slate-600 text-red-600 dark:text-red-400 font-bold">תמיד לא יציב!</td></tr>
+                            <tr><td class="p-2 border border-slate-300 dark:border-slate-600" dir="ltr">$\lambda_1 = \lambda_2$ (שני ו"ע בת"ל)</td><td class="p-2 border border-slate-300 dark:border-slate-600 font-bold">צומת-כוכב (Star / Proper)</td><td class="p-2 border border-slate-300 dark:border-slate-600">יציב אסימפ' ($\lambda<0$), לא יציב ($\lambda>0$)</td></tr>
                             <tr><td class="p-2 border border-slate-300 dark:border-slate-600" dir="ltr">$\lambda_1 = \lambda_2$ (וקטור עצמי יחיד)</td><td class="p-2 border border-slate-300 dark:border-slate-600 font-bold">צומת מנוון (Degenerate)</td><td class="p-2 border border-slate-300 dark:border-slate-600">יציב אסימפ' ($\lambda<0$), לא יציב ($\lambda>0$)</td></tr>
                             <tr><td class="p-2 border border-slate-300 dark:border-slate-600" dir="ltr">$\alpha \pm i\beta, \alpha > 0$</td><td class="p-2 border border-slate-300 dark:border-slate-600 font-bold">ספירלה (Spiral)</td><td class="p-2 border border-slate-300 dark:border-slate-600 text-red-600 dark:text-red-400">לא יציבה</td></tr>
                             <tr><td class="p-2 border border-slate-300 dark:border-slate-600" dir="ltr">$\alpha \pm i\beta, \alpha < 0$</td><td class="p-2 border border-slate-300 dark:border-slate-600 font-bold">ספירלה (Spiral)</td><td class="p-2 border border-slate-300 dark:border-slate-600 text-emerald-600 dark:text-emerald-400">יציבה אסימפטוטית</td></tr>
@@ -1152,6 +1180,7 @@
                         </tbody>
                     </table>
                     <p class="text-xs mt-2 text-slate-500 font-bold">טיפ זיהוי מהיר למבחן: $\det(A) = \lambda_1 \cdot \lambda_2$. אם הדטרמיננטה שלילית, זה בטוח אוכף!</p>
+                    <p class="text-xs mt-2 text-slate-500 font-bold">כיוון התנועה: הצב נקודת בדיקה אחת (למשל על ציר) וחשב $A\vec{x}$ — בע"ע חיוביים החץ בורח מהראשית, בשליליים נמשך אליה. בספירלה/מרכז קובעים את כיוון הסיבוב ע"י מעקב אחרי 2–3 נקודות.</p>
                 </div>
             </div>
             <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm p-6 border border-slate-200 dark:border-slate-700 transition-colors flex flex-col items-center">
@@ -1647,6 +1676,17 @@
             if(clipped.length > 1){
                 datasets.push({ data:clipped, borderColor:trajColor, showLine:true, tension:0.3,
                     pointRadius:0, borderWidth:1.4, order:2 });
+                if(clipped.length > 6){
+                    const pA = clipped[Math.floor(clipped.length*0.55)];
+                    if(Math.hypot(pA.x,pA.y) > 0.6){
+                        const dxv = a*pA.x+b*pA.y, dyv = c*pA.x+d*pA.y;
+                        if(Math.hypot(dxv,dyv) > 1e-6){
+                            const rot = 90 - Math.atan2(dyv,dxv)*180/Math.PI;
+                            datasets.push({ data:[{x:pA.x,y:pA.y}], borderColor:trajColor, backgroundColor:trajColor,
+                                pointStyle:'triangle', rotation:rot, pointRadius:5, showLine:false, order:2 });
+                        }
+                    }
+                }
             }
         }
 
