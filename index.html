@@ -1157,15 +1157,35 @@
             <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm p-6 border border-slate-200 dark:border-slate-700 transition-colors flex flex-col items-center">
                 <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-4 border-b border-slate-100 dark:border-slate-700 pb-2 w-full">תרשים פאזה דינמי (המחשה עפ"י תנאי התחלה מרובים)</h3>
                 
-                <select id="phaseType" onchange="updatePhaseChart()" class="w-full mb-4 rounded-md border-slate-300 dark:border-slate-600 dark:bg-slate-900 shadow-sm p-2 border text-slate-800 dark:text-slate-100 font-bold">
-                    <option value="saddle">אוכף / Saddle ($\lambda_1 < 0 < \lambda_2$)</option>
-                    <option value="node-stable">צומת יציב / Stable Node ($\lambda_2 < \lambda_1 < 0$)</option>
-                    <option value="node-unstable">צומת לא יציב / Unstable Node ($\lambda_1 > \lambda_2 > 0$)</option>
-                    <option value="degenerate-unstable">צומת מנוון לא יציב (חסר ו"ע, $\lambda > 0$)</option>
-                    <option value="spiral-in">ספירלה יציבה אסימפטוטית ($\alpha < 0$)</option>
-                    <option value="spiral-out">ספירלה לא יציבה ($\alpha > 0$)</option>
-                    <option value="center">מרכז (ע״ע מדומים טהורים, $\alpha=0$)</option>
-                </select>
+                <div class="w-full mb-4 space-y-3">
+                    <select id="phasePreset" onchange="applyPhasePreset()" class="w-full rounded-md border-slate-300 dark:border-slate-600 dark:bg-slate-900 shadow-sm p-2 border text-slate-800 dark:text-slate-100 font-bold">
+                        <option value="">— טען דוגמה מהירה —</option>
+                        <option value="saddle">אוכף / Saddle</option>
+                        <option value="node-stable">צומת יציב / Stable Node</option>
+                        <option value="node-unstable">צומת לא יציב / Unstable Node</option>
+                        <option value="degenerate-unstable">צומת מנוון / Degenerate Node</option>
+                        <option value="spiral-in">ספירלה יציבה / Stable Spiral</option>
+                        <option value="spiral-out">ספירלה לא יציבה / Unstable Spiral</option>
+                        <option value="center">מרכז / Center</option>
+                    </select>
+                    <div class="bg-slate-50 dark:bg-slate-900/50 rounded-lg border border-slate-200 dark:border-slate-700 p-3">
+                        <p class="text-sm text-slate-700 dark:text-slate-300 mb-2 text-center">הזן מטריצה משלך למערכת $\vec{x}' = A\vec{x}$:</p>
+                        <div class="flex items-center justify-center gap-2" dir="ltr">
+                            <span class="text-lg font-bold text-slate-700 dark:text-slate-200">A =</span>
+                            <div class="grid grid-cols-2 gap-2">
+                                <input id="mat-a" type="number" step="0.1" value="0" oninput="updatePhaseChart()" class="w-16 text-center rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-white p-1.5 font-mono focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                <input id="mat-b" type="number" step="0.1" value="1" oninput="updatePhaseChart()" class="w-16 text-center rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-white p-1.5 font-mono focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                <input id="mat-c" type="number" step="0.1" value="1" oninput="updatePhaseChart()" class="w-16 text-center rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-white p-1.5 font-mono focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                <input id="mat-d" type="number" step="0.1" value="0" oninput="updatePhaseChart()" class="w-16 text-center rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-white p-1.5 font-mono focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-center gap-4 mt-3">
+                            <button onclick="updatePhaseChart()" class="bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white font-bold py-2 px-5 rounded shadow transition-colors">צייר תמונת פאזה</button>
+                            <label class="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300 cursor-pointer"><input type="checkbox" id="showField" checked onchange="updatePhaseChart()"> שדה כיוון</label>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 text-center">קו מקווקו אדום = וקטורים עצמיים • כחול = מסלולי פתרון</p>
+                    </div>
+                </div>
                 <div id="phaseInfoBox" class="w-full bg-slate-50 dark:bg-slate-900/50 p-4 rounded-lg border border-slate-200 dark:border-slate-700 mb-4 text-center text-sm text-slate-800 dark:text-slate-200 min-h-[80px] flex flex-col justify-center transition-colors">
                     <p id="phaseInfoText" class="font-bold">טוען נתונים...</p>
                 </div>
@@ -1506,132 +1526,176 @@
         updatePhaseChart(); 
     }
 
-    function updatePhaseChart() {
-        const phaseTypeEl = document.getElementById('phaseType');
-        if(!phaseTypeEl) return;
-        const type = phaseTypeEl.value || 'saddle';
+    function fmtNum(n){ n = Math.round(n*1000)/1000; if(Object.is(n,-0)) n = 0; return n; }
+
+    function normVec(x,y){ const m = Math.hypot(x,y) || 1; return [x/m, y/m]; }
+
+    function eigenvectorFor(a,b,c,d,l){
+        if(Math.abs(b) > 1e-9) return normVec(b, l-a);
+        if(Math.abs(c) > 1e-9) return normVec(l-d, c);
+        if(Math.abs(a-l) < 1e-9) return [1,0];
+        return [0,1];
+    }
+
+    function analyzePhaseMatrix(a,b,c,d){
+        const T = a+d, D = a*d-b*c, disc = T*T-4*D;
+        const res = { T, D, disc };
+        if(disc >= -1e-9){
+            const s = Math.sqrt(Math.max(disc,0));
+            res.type = 'real';
+            res.l1 = (T+s)/2;
+            res.l2 = (T-s)/2;
+            res.repeated = disc < 1e-9;
+            res.v1 = eigenvectorFor(a,b,c,d,res.l1);
+            res.v2 = eigenvectorFor(a,b,c,d,res.l2);
+        } else {
+            res.type = 'complex';
+            res.alpha = T/2;
+            res.beta = Math.sqrt(-disc)/2;
+        }
+        return res;
+    }
+
+    function classifyPhase(res){
+        if(Math.abs(res.D) < 1e-9) return 'ניוון: det(A)=0 — קו שלם של נקודות שיווי משקל';
+        if(res.type === 'complex'){
+            if(Math.abs(res.alpha) < 1e-9) return 'מרכז (Center) — יציב, לא אסימפטוטית';
+            return res.alpha < 0 ? 'ספירלה יציבה אסימפטוטית (Stable Spiral)' : 'ספירלה לא יציבה (Unstable Spiral)';
+        }
+        if(res.repeated) return res.l1 < 0 ? 'צומת מנוון / כוכב — יציב אסימפטוטית' : 'צומת מנוון / כוכב — לא יציב';
+        if(res.l1 * res.l2 < 0) return 'אוכף (Saddle) — אף פעם לא יציב';
+        return res.l1 < 0 ? 'צומת יציב אסימפטוטית (Stable Node)' : 'צומת לא יציב (Unstable Node)';
+    }
+
+    function integrateFlow(a,b,c,d, x0,y0, dir, steps, h, bound){
+        const pts = [{x:x0, y:y0}];
+        let x = x0, y = y0;
+        const f = (px,py) => [a*px+b*py, c*px+d*py];
+        for(let i=0;i<steps;i++){
+            const k1 = f(x,y);
+            const k2 = f(x+dir*h/2*k1[0], y+dir*h/2*k1[1]);
+            const k3 = f(x+dir*h/2*k2[0], y+dir*h/2*k2[1]);
+            const k4 = f(x+dir*h*k3[0],   y+dir*h*k3[1]);
+            x += dir*h/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]);
+            y += dir*h/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1]);
+            if(!isFinite(x) || !isFinite(y)) break;
+            pts.push({x,y});
+            if(Math.abs(x) > bound || Math.abs(y) > bound) break;
+        }
+        return pts;
+    }
+
+    const PHASE_PRESETS = {
+        'saddle':[0,1,1,0], 'node-stable':[-1,0,0,-2], 'node-unstable':[1,0,0,2],
+        'degenerate-unstable':[1,1,0,1], 'spiral-in':[-0.2,-1,1,-0.2],
+        'spiral-out':[0.2,-1,1,0.2], 'center':[0,-1,1,0]
+    };
+    function applyPhasePreset(){
+        const sel = document.getElementById('phasePreset');
+        if(!sel) return;
+        const p = PHASE_PRESETS[sel.value];
+        if(p){ ['mat-a','mat-b','mat-c','mat-d'].forEach((id,i)=>{ const el=document.getElementById(id); if(el) el.value=p[i]; }); }
+        updatePhaseChart();
+    }
+
+    function readPhaseMatrix(){
+        const g = id => { const el=document.getElementById(id); const v=el?parseFloat(el.value):NaN; return isFinite(v)?v:0; };
+        return { a:g('mat-a'), b:g('mat-b'), c:g('mat-c'), d:g('mat-d') };
+    }
+
+    function updatePhaseChart(){
         const canvas = document.getElementById('phaseChart');
         if(!canvas) return;
         const ctx = canvas.getContext('2d');
         const isDark = document.documentElement.classList.contains('dark');
         const gridColor = isDark ? '#334155' : '#e2e8f0';
         const tickColor = isDark ? '#94a3b8' : '#64748b';
-        
+        const trajColor = isDark ? '#60a5fa' : '#3b82f6';
+        const eigColor  = isDark ? '#f87171' : '#dc2626';
+        const fieldColor = isDark ? 'rgba(148,163,184,0.40)' : 'rgba(100,116,139,0.32)';
+
+        const {a,b,c,d} = readPhaseMatrix();
+        const res = analyzePhaseMatrix(a,b,c,d);
+        const view = 4, bound = 8;
         let datasets = [];
-        let infoText = ""; // משתנה שיחזיק את הטקסט המתמטי
-        
-        const addTrajectory = (fx, fy, tMin, tMax, step = 0.05) => {
-            let data = [];
-            for (let t = tMin; t <= tMax; t += step) {
-                let x = fx(t), y = fy(t);
-                if (Math.abs(x) > 6 || Math.abs(y) > 6) continue;
-                data.push({x: x, y: y});
-            }
-            if (data.length > 0) {
-                datasets.push({
-                    data: data, borderColor: '#3b82f6', backgroundColor: 'rgba(59, 130, 246, 0.5)',
-                    showLine: true, tension: 0.4, pointRadius: 0, borderWidth: 1.5
-                });
-            }
-        };
 
-        const addEigenvector = (xRatio, yRatio) => {
-            datasets.push({
-                data: [{x: -xRatio*6, y: -yRatio*6}, {x: xRatio*6, y: yRatio*6}],
-                borderColor: isDark ? '#ef4444' : '#dc2626', 
-                borderDash: [5, 5], showLine: true, pointRadius: 0, borderWidth: 2
-            });
-        };
-
-        // בניית המסלולים וכתיבת המידע המתמטי
-        if (type === 'saddle') {
-            infoText = "מערכת לדוגמה: $A = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix} \\implies \\lambda_{1,2} = \\pm 1$<br>הווקטורים העצמיים כאן הם אלכסוניים: $(1,1)$ ו-$(1,-1)$";
-            addEigenvector(1, 1);  // אלכסון ראשי
-            addEigenvector(1, -1); // אלכסון משני
-            // בניית האוכף מהקומבינציה הלינארית של הווקטורים העצמיים
-            for (let c1 of [-1.5, -0.5, 0.5, 1.5]) {
-                for (let c2 of [-1.5, -0.5, 0.5, 1.5]) {
-                    addTrajectory(t => c1 * Math.exp(t) + c2 * Math.exp(-t), 
-                                  t => c1 * Math.exp(t) - c2 * Math.exp(-t), -2.5, 2.5);
+        const showFieldEl = document.getElementById('showField');
+        const showField = showFieldEl ? showFieldEl.checked : true;
+        if(showField){
+            const L = 0.32;
+            for(let gx=-3.5; gx<=3.5; gx+=1){
+                for(let gy=-3.5; gy<=3.5; gy+=1){
+                    let vx = a*gx+b*gy, vy = c*gx+d*gy;
+                    const m = Math.hypot(vx,vy);
+                    if(m < 1e-6) continue;
+                    vx = vx/m*L; vy = vy/m*L;
+                    datasets.push({ data:[{x:gx-vx,y:gy-vy},{x:gx+vx,y:gy+vy}],
+                        borderColor:fieldColor, showLine:true, pointRadius:0, borderWidth:1, order:5 });
                 }
-            }
-        } 
-        else if (type === 'node-stable') {
-            infoText = "מערכת לדוגמה: $A = \\begin{pmatrix} -1 & 0 \\\\ 0 & -2 \\end{pmatrix} \\implies \\lambda_1 = -1, \\lambda_2 = -2$<br>המסלולים נשאבים לראשית ומשיקים לווקטור העצמי של $\\lambda=-1$ (ציר X)";
-            addEigenvector(1, 0); 
-            addEigenvector(0, 1);
-            for (let angle = 0; angle < 2 * Math.PI; angle += Math.PI / 6) {
-                let c1 = 4 * Math.cos(angle), c2 = 4 * Math.sin(angle);
-                addTrajectory(t => c1 * Math.exp(-t), t => c2 * Math.exp(-2 * t), -1, 4);
-            }
-        }
-        else if (type === 'node-unstable') {
-            infoText = "מערכת לדוגמה: $A = \\begin{pmatrix} 1 & 0 \\\\ 0 & 2 \\end{pmatrix} \\implies \\lambda_1 = 1, \\lambda_2 = 2$<br>המסלולים בורחים מהראשית לאינסוף (כיוון ההתקדמות משיק לציר X)";
-            addEigenvector(1, 0); 
-            addEigenvector(0, 1);
-            for (let angle = 0; angle < 2 * Math.PI; angle += Math.PI / 6) {
-                let c1 = 0.5 * Math.cos(angle), c2 = 0.5 * Math.sin(angle);
-                addTrajectory(t => c1 * Math.exp(t), t => c2 * Math.exp(2 * t), -4, 2);
-            }
-        }
-        else if (type === 'degenerate-unstable') {
-            infoText = "מערכת לדוגמה: $A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix} \\implies \\lambda = 1$<br>ע\"ע יחיד מריבוי כפול, אך קיים רק וקטור עצמי אחד $(1,0)$. נוצרת תבנית S שבורחת החוצה.";
-            addEigenvector(1, 0); 
-            for (let c1 of [-2, 0, 2]) {
-                for (let c2 of [-1.5, -0.5, 0.5, 1.5]) {
-                    addTrajectory(t => (c1 + c2 * t) * Math.exp(t), t => c2 * Math.exp(t), -5, 2);
-                }
-            }
-        }
-        else if (type === 'spiral-in') {
-            infoText = "מערכת לדוגמה: $A = \\begin{pmatrix} -0.2 & -1 \\\\ 1 & -0.2 \\end{pmatrix} \\implies \\lambda = -0.2 \\pm i$<br>הרכיב הממשי ($\\alpha < 0$) מושך פנימה, והרכיב המדומה ($\\beta=1$) מסובב.";
-            for (let r of [2, 4, 6, 8]) {
-                for (let phase of [0, Math.PI/2, Math.PI, 3*Math.PI/2]) {
-                    addTrajectory(t => r * Math.exp(-0.2 * t) * Math.cos(t + phase), 
-                                  t => r * Math.exp(-0.2 * t) * Math.sin(t + phase), 0, 20);
-                }
-            }
-        }
-        else if (type === 'spiral-out') {
-            infoText = "מערכת לדוגמה: $A = \\begin{pmatrix} 0.2 & -1 \\\\ 1 & 0.2 \\end{pmatrix} \\implies \\lambda = 0.2 \\pm i$<br>הרכיב הממשי ($\\alpha > 0$) דוחף החוצה, והרכיב המדומה מסובב.";
-            for (let r of [0.1, 0.5, 1]) {
-                for (let phase of [0, Math.PI/2, Math.PI, 3*Math.PI/2]) {
-                    addTrajectory(t => r * Math.exp(0.2 * t) * Math.cos(t + phase), 
-                                  t => r * Math.exp(0.2 * t) * Math.sin(t + phase), 0, 15);
-                }
-            }
-        }
-        else if (type === 'center') {
-            infoText = "מערכת לדוגמה: $A = \\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix} \\implies \\lambda = \\pm i$<br>אין דעיכה או גדילה ($\\alpha = 0$). נוצרים מסלולים מעגליים/אליפטיים סגורים ויציבים.";
-            for (let r = 0.5; r <= 4; r += 0.5) {
-                addTrajectory(t => r * Math.cos(t), t => r * Math.sin(t), 0, 2 * Math.PI, 0.1);
             }
         }
 
-        // עדכון טקסט ההסבר
+        const seeds = [];
+        const R = 3.6;
+        for(let k=0;k<20;k++){ const ang=k*Math.PI/10; seeds.push([R*Math.cos(ang), R*Math.sin(ang)]); }
+        for(let k=0;k<8;k++){ const ang=k*Math.PI/4; seeds.push([0.4*Math.cos(ang), 0.4*Math.sin(ang)]); }
+        for(const seed of seeds){
+            const back = integrateFlow(a,b,c,d, seed[0], seed[1], -1, 600, 0.02, bound);
+            const fwd  = integrateFlow(a,b,c,d, seed[0], seed[1],  1, 600, 0.02, bound);
+            const line = back.reverse().concat(fwd.slice(1));
+            const clipped = line.filter(p => Math.abs(p.x) <= view+0.6 && Math.abs(p.y) <= view+0.6);
+            if(clipped.length > 1){
+                datasets.push({ data:clipped, borderColor:trajColor, showLine:true, tension:0.3,
+                    pointRadius:0, borderWidth:1.4, order:2 });
+            }
+        }
+
+        if(res.type === 'real'){
+            const drawEig = (v) => { datasets.push({ data:[{x:-v[0]*view*1.4, y:-v[1]*view*1.4},{x:v[0]*view*1.4, y:v[1]*view*1.4}],
+                borderColor:eigColor, borderDash:[6,4], showLine:true, pointRadius:0, borderWidth:2.2, order:1 }); };
+            drawEig(res.v1);
+            if(!res.repeated) drawEig(res.v2);
+        }
+
+        datasets.push({ data:[{x:0,y:0}], borderColor:eigColor, backgroundColor:eigColor, pointRadius:4, order:0 });
+
+        let info = `$A=\\begin{pmatrix} ${fmtNum(a)} & ${fmtNum(b)} \\\\ ${fmtNum(c)} & ${fmtNum(d)} \\end{pmatrix}$ &nbsp; tr$=${fmtNum(res.T)}$, &nbsp; det$=${fmtNum(res.D)}$<br>`;
+        if(res.type === 'real'){
+            info += `$\\lambda_1=${fmtNum(res.l1)}$, $\\vec{v}_1=(${fmtNum(res.v1[0])},\\,${fmtNum(res.v1[1])})$`;
+            if(!res.repeated){
+                info += ` &nbsp;|&nbsp; $\\lambda_2=${fmtNum(res.l2)}$, $\\vec{v}_2=(${fmtNum(res.v2[0])},\\,${fmtNum(res.v2[1])})$`;
+            } else {
+                info += ` &nbsp;(ערך עצמי כפול)`;
+            }
+        } else {
+            info += `$\\lambda_{1,2}=${fmtNum(res.alpha)} \\pm ${fmtNum(res.beta)}i$ &nbsp;(ערכים עצמיים מרוכבים)`;
+        }
+        info += `<br><strong class="text-blue-700 dark:text-blue-300">${classifyPhase(res)}</strong>`;
+
         const infoBox = document.getElementById('phaseInfoText');
-        if (infoBox) {
-            infoBox.innerHTML = infoText;
-            if (window.MathJax) MathJax.typesetPromise([infoBox]); // רינדור המשוואות
+        if(infoBox){
+            infoBox.innerHTML = info;
+            if(window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([infoBox]);
         }
 
-        if (phaseChartInstance) phaseChartInstance.destroy();
-        
+        if(phaseChartInstance) phaseChartInstance.destroy();
         phaseChartInstance = new Chart(ctx, {
             type: 'scatter',
             data: { datasets: datasets },
-            options: { 
-                responsive: true, maintainAspectRatio: false, 
-                plugins: { legend: { display: false }, tooltip: { enabled: false } }, 
-                scales: { 
-                    x: { type: 'linear', min: -4, max: 4, grid: { color: gridColor }, ticks: { color: tickColor } }, 
-                    y: { type: 'linear', min: -4, max: 4, grid: { color: gridColor }, ticks: { color: tickColor } } 
-                }, 
-                animation: { duration: 800, easing: 'easeOutQuart' } 
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { display: false }, tooltip: { enabled: false } },
+                scales: {
+                    x: { type:'linear', min:-view, max:view, grid:{ color:gridColor }, ticks:{ color:tickColor } },
+                    y: { type:'linear', min:-view, max:view, grid:{ color:gridColor }, ticks:{ color:tickColor } }
+                },
+                animation: { duration: 500, easing: 'easeOutQuart' }
             }
         });
     }
-    // --- Slope Field Simulator ---
+
+    
+// --- Slope Field Simulator ---
     let sfCanvas, sfCtx;
     const sfWidth = 600; const sfHeight = 400;
     const mathMinX = -5, mathMaxX = 5, mathMinY = -5, mathMaxY = 5;
