@@ -1342,6 +1342,58 @@
             </div>
         </div>
 
+        <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm p-6 border border-slate-200 dark:border-slate-700 transition-colors mt-6">
+            <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-4 border-b border-slate-100 dark:border-slate-700 pb-2">סד״פ: בעיית ש״ל מסוג אוילר (התבנית הנפוצה במבחן)</h3>
+            <div class="bg-amber-50 dark:bg-amber-900/20 border-r-4 border-amber-400 p-3 rounded-l-lg mb-4 text-sm text-amber-900 dark:text-amber-200">
+                <strong>שים לב:</strong> ברוב שאלות המבחן בנושא המשוואה <em>אינה</em> $y''+\lambda y=0$, אלא <strong>משוואת אוילר</strong> מהצורה $x^2y'' + axy' + \lambda y = 0$ על קטע כמו $(1,e)$ או $(1,e^\pi)$. סימן הזיהוי: החזקה של $x$ תואמת לסדר הנגזרת.
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                <div class="bg-slate-50 dark:bg-slate-900/50 p-4 rounded border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-slate-200">
+                    <span class="font-bold text-blue-600 dark:text-blue-400 block mb-2">1. פולינום אופייני</span>
+                    מציבים $y=x^r$ ומקבלים:
+                    $$r(r-1) + a\,r + \lambda = 0$$
+                </div>
+                <div class="bg-slate-50 dark:bg-slate-900/50 p-4 rounded border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-slate-200">
+                    <span class="font-bold text-blue-600 dark:text-blue-400 block mb-2">2. שורשים מרוכבים $\Leftarrow$ הע״ע</span>
+                    רק שורשים מרוכבים $r=\alpha\pm ib$ נותנים פתרון מתנודד. הפתרון הכללי:
+                    $$y = x^{\alpha}\left[c_1\cos(b\ln x) + c_2\sin(b\ln x)\right]$$
+                </div>
+                <div class="bg-slate-50 dark:bg-slate-900/50 p-4 rounded border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-slate-200">
+                    <span class="font-bold text-blue-600 dark:text-blue-400 block mb-2">3. הצבת תנאי השפה</span>
+                    על הקטע $(1,e^L)$ מתקיים $0 &lt; \ln x &lt; L$. ההצבה מובילה כמעט תמיד לתנאי מהצורה $\sin(bL)=0$, ולכן $b_n=\frac{n\pi}{L}$.
+                </div>
+                <div class="bg-slate-50 dark:bg-slate-900/50 p-4 rounded border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-slate-200">
+                    <span class="font-bold text-blue-600 dark:text-blue-400 block mb-2">4. חילוץ $\lambda_n$ ו-$y_n$</span>
+                    מחזירים את $b_n$ להגדרת $b$ כדי לקבל את $\lambda_n$, ומציבים בפתרון הכללי כדי לקבל את $y_n(x)$.
+                </div>
+            </div>
+            <div class="bg-blue-50 dark:bg-slate-900/50 p-3 rounded border border-blue-200 dark:border-slate-600 mt-4 text-sm text-slate-800 dark:text-slate-200">
+                <strong>דוגמה מהירה:</strong> $x^2v''+\lambda v=0$ על $(1,e)$ עם $v(1)=v(e)=0$. הפולינום: $r^2-r+\lambda=0 \Rightarrow r=\tfrac12\pm ib$ כאשר $b=\tfrac{\sqrt{4\lambda-1}}{2}$. תנאי השפה נותנים $\sin(b)=0 \Rightarrow b=n\pi$, ולכן $\lambda_n = n^2\pi^2+\tfrac14$.
+            </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm p-6 border border-slate-200 dark:border-slate-700 transition-colors mt-6">
+            <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-4 border-b border-slate-100 dark:border-slate-700 pb-2">סד״פ: איך מוכיחים שמצאת את <em>כל</em> הערכים העצמיים</h3>
+            <p class="text-sm text-slate-700 dark:text-slate-300 mb-4">במבחן מנוסחת השאלה במפורש "מצאו את כל הע״ע ונמקו מדוע אלו כולם". הכלי לכך הוא <strong>משפט התנודה</strong>: בבעיה רגולרית, הפונקציה העצמית השייכת לע״ע <strong>הנמוך ביותר אינה מתאפסת כלל</strong> בקטע הפתוח, זו שאחריה מתאפסת פעם אחת, וכן הלאה.</p>
+            <div class="space-y-3 text-sm">
+                <div class="bg-slate-50 dark:bg-slate-900/50 p-3 rounded border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-slate-200">
+                    <strong class="text-blue-600 dark:text-blue-400">1.</strong> מצא את משפחת הע״ע (בדרך כלל מהמקרה המרוכב) וקח את הפ״ע <strong>הראשונה</strong> במשפחה.
+                </div>
+                <div class="bg-slate-50 dark:bg-slate-900/50 p-3 rounded border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-slate-200">
+                    <strong class="text-blue-600 dark:text-blue-400">2.</strong> ספור כמה פעמים היא מתאפסת בקטע <strong>הפתוח</strong> $(a,b)$.
+                </div>
+                <div class="bg-emerald-50 dark:bg-emerald-900/20 p-3 rounded border border-emerald-200 dark:border-emerald-800 text-slate-800 dark:text-slate-200">
+                    <strong class="text-emerald-700 dark:text-emerald-300">3. אם אינה מתאפסת כלל</strong> $\Leftarrow$ זו הפ״ע הנמוכה ביותר, ולכן <strong>אין ע״ע נוספים</strong> מתחת למשפחה. סיימת — וזה הנימוק שכותבים.
+                </div>
+                <div class="bg-red-50 dark:bg-red-900/20 p-3 rounded border border-red-200 dark:border-red-800 text-slate-800 dark:text-slate-200">
+                    <strong class="text-red-700 dark:text-red-300">4. אם מתאפסת פעם אחת</strong> $\Leftarrow$ <strong>חסר לך ע״ע נמוך יותר!</strong> חזור ובדוק <em>בנפרד</em> את מקרה הגבול שדילגת עליו (השורש הכפול, או $\lambda$ מתחת לסף), ומצא שם ע״ע נוסף $\lambda_0$.
+                </div>
+            </div>
+            <div class="bg-amber-50 dark:bg-amber-900/20 border-r-4 border-amber-400 p-3 rounded-l-lg mt-4 text-sm text-amber-900 dark:text-amber-200">
+                <strong>מקור נפוץ לאיבוד נקודות:</strong> לעיתים קרובות מסתתר ע״ע "חבוי" יחיד מתחת למשפחה — לפעמים אפילו <strong>שלילי</strong> (למשל $\lambda_0=-1$ בתנאי שפה מסוג רובין). אל תניח שאין ע״ע שליליים לפני שביצעת את בדיקת האפסים.
+            </div>
+        </div>
+
         <div class="bg-indigo-50 dark:bg-indigo-900/20 rounded-xl shadow-sm p-6 border border-indigo-200 dark:border-indigo-800/50 transition-colors mt-6 text-center">
             <h3 class="text-xl font-bold text-indigo-800 dark:text-indigo-300 mb-2 flex justify-center items-center gap-2">
                 תרגול פרקטי: שטורם-ליוביל ✨
