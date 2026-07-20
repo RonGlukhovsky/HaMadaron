@@ -1266,7 +1266,7 @@
                         <li><strong>$\lambda$ (ערך עצמי):</strong> קבוע שעבורו למשוואה יש פתרון שונה מאפס המקיים את תנאי השפה. מסודרים כ-$\lambda_1 < \lambda_2 < \dots$</li>
                         <li><strong>$y_n(x)$ (פונקציה עצמית):</strong> הפתרון הלא-טריוויאלי המתאים לערך העצמי $\lambda_n$.</li>
                         <li><strong>$r(x)$ (פונקציית משקל):</strong> פונקציה חיובית המשמשת להגדרת האורתוגונליות בין הפונקציות העצמיות, ונמצאת באגף ימין של הצורה הסטנדרטית (מוכפלת ב-$\lambda$).</li>
-                        <li><strong>$p(x), q(x)$:</strong> הפונקציות המגדירות את האופרטור הדיפרנציאלי בצורה הסטנדרטית $-(py')' + qy$.</li>
+                        <li><strong>$p(x), q(x)$:</strong> הפונקציות המגדירות את האופרטור הדיפרנציאלי בצורה הסטנדרטית $(py')' + qy + \lambda ry = 0$.</li>
                         <li><strong>אורתוגונליות (ניצבות):</strong> תכונה שבה האינטגרל של מכפלת שתי פונקציות עצמיות שונות ופונקציית המשקל נותן אפס.</li>
                     </ul>
                 </div>
@@ -1276,7 +1276,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm p-6 border border-slate-200 dark:border-slate-700 transition-colors">
                 <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-3 border-b border-slate-100 dark:border-slate-700 pb-2">מציאת פונקציית המשקל $r(x)$</h3>
-                <p class="mb-4 text-sm text-slate-600 dark:text-slate-400">כדי להשתמש במשפטים, המשוואה צריכה להיות מוצגת כ- $-(p(x) y')' + q(x) y = \lambda r(x) y$. למשוואה כללית $Ay'' + By' + (C + \lambda D)y = 0$ נשתמש בסד"פ הבא:</p>
+                <p class="mb-4 text-sm text-slate-600 dark:text-slate-400">כדי להשתמש במשפטים, המשוואה צריכה להיות מוצגת כ- $(p(x) y')' + q(x) y + \lambda r(x) y = 0$ (הקונבנציה של ההרצאה). למשוואה כללית $Ay'' + By' + (C + \lambda D)y = 0$ נשתמש בסד"פ הבא:</p>
                 <div class="bg-blue-50 dark:bg-slate-900/50 p-4 rounded-lg overflow-x-auto text-center text-slate-800 dark:text-slate-200">
                     <ol class="list-decimal list-inside space-y-2 text-sm text-right">
                         <li>גורם אינטגרציה: $I(x) = \frac{1}{A(x)} e^{\int \frac{B(x)}{A(x)} dx}$</li>
@@ -1296,14 +1296,17 @@
             </div>
 
             <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm p-6 border border-slate-200 dark:border-slate-700 transition-colors">
-                <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-3 border-b border-slate-100 dark:border-slate-700 pb-2">מנת ריילי (Rayleigh Quotient)</h3>
-                <p class="mb-4 text-sm text-slate-600 dark:text-slate-400">כלי חזק המשמש לקביעת הסימן של הערכים עצמיים (למשל, כדי להוכיח במבחן שכל $\lambda \ge 0$). הנוסחה מתקבלת מהכפלת המשוואה ב-$y$ וביצוע אינטגרציה בחלקים:</p>
-                <div class="bg-slate-50 dark:bg-slate-900/50 p-4 rounded-lg overflow-x-auto text-center text-slate-800 dark:text-slate-200 text-sm">
-                    $$\lambda = \frac{-p(x)y(x)y'(x)\big|_a^b + \int_a^b \left[ p(x)(y')^2 + q(x)y^2 \right] dx}{\int_a^b r(x) y^2 dx}$$
+                <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-3 border-b border-slate-100 dark:border-slate-700 pb-2">משפט החסם התחתון: מתי כל הע״ע חיוביים</h3>
+                <p class="mb-3 text-sm text-slate-600 dark:text-slate-400">כלי לקביעת סימן הערכים העצמיים בלי לבדוק ידנית את המקרים $\lambda&lt;0$ ו-$\lambda=0$.</p>
+                <div class="bg-slate-50 dark:bg-slate-900/50 p-4 rounded-lg text-sm text-slate-800 dark:text-slate-200">
+                    אם בבעיית ש״ל <strong>רגולרית</strong> בקטע $[a,b]$ מתקיים $q(x)\le 0$, <strong>וגם</strong> תנאי השפה הם אחד מהצירופים:
+                    <div class="text-center my-2 font-mono text-xs" dir="ltr">
+                        $\{y(a)=0,\ y(b)=0\}$ &nbsp;•&nbsp; $\{y(a)=0,\ y'(b)=0\}$ &nbsp;•&nbsp; $\{y'(a)=0,\ y(b)=0\}$
+                    </div>
+                    אזי לבעיה קיימים <strong>ערכים עצמיים חיוביים בלבד</strong>.
                 </div>
-                <p class="mt-4 text-xs text-blue-600 dark:text-blue-400 font-bold leading-relaxed bg-blue-50 dark:bg-slate-900/50 p-2 rounded">
-                    💡 טיפ למבחן: לרוב, תנאי השפה מאפסים את איבר השפה החיצוני $\left[-p(x)y(x)y'(x)\right]_a^b$. אם נתון בנוסף ש- $p, q, r > 0$ בקטע, ניתן להסיק מיד שכל הערכים העצמיים הם חיוביים ממש!
-                </p>
+                <p class="mt-3 text-xs text-slate-600 dark:text-slate-400">אם בנוסף $q(x)$ אינה מתאפסת זהותית, הטענה תקפה גם עבור $\{y'(a)=0,\ y'(b)=0\}$.</p>
+                <p class="mt-3 text-xs text-blue-700 dark:text-blue-300 font-bold bg-blue-50 dark:bg-slate-900/50 p-2 rounded">💡 שימו לב: אם התנאים <em>לא</em> מתקיימים — חובה לבדוק ידנית גם $\lambda&lt;0$, ולעיתים באמת מתגלה שם ע״ע שלילי.</p>
             </div>
 
             <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm p-6 border border-slate-200 dark:border-slate-700 transition-colors">
@@ -1311,7 +1314,8 @@
                 <p class="mb-3 text-sm text-slate-600 dark:text-slate-400">שאלות "נכון / לא נכון" רבות מבוססות על התכונות של בעיית שטורם-ליוביל רגולרית:</p>
                 <ul class="list-disc list-inside space-y-3 text-sm text-slate-800 dark:text-slate-200 bg-slate-50 dark:bg-slate-900/50 p-4 rounded-lg">
                     <li><strong>ממשיות וסדר:</strong> כל הערכים העצמיים הם ממשיים. קיימת להם סדרה עולה $\lambda_1 < \lambda_2 < \dots \to \infty$. (יש ע"ע מינימלי, אך אין מקסימלי).</li>
-                    <li><strong>ריבוי פשוט:</strong> לכל ערך עצמי מתאימה פונקציה עצמית <strong>אחת בלבד</strong> (עד כדי כפל בקבוע). אין תלות לינארית.</li>
+                    <li><strong>ריבוי פשוט (רק בבעיה רגולרית!):</strong> בבעיה <strong>רגולרית</strong> לכל ע״ע מתאימה פונקציה עצמית אחת בלבד (עד כדי כפל בקבוע).</li>
+                    <li><strong>בבעיה מחזורית זה שונה:</strong> שם כל הערכים העצמיים הם מריבוי <strong>2</strong> (שתי פ״ע בת״ל), פרט לע״ע הקטן ביותר. אל תחיל את "ריבוי פשוט" על בעיה מחזורית.</li>
                     <li class="pt-2 border-t border-slate-200 dark:border-slate-700">
                         <strong class="text-emerald-600 dark:text-emerald-400">משפט התנודה של שטורם:</strong><br>
                         לפונקציה העצמית ה-$n$-ית, שמסומנת כ-$y_n(x)$ (המתאימה לע"ע ה-$n$ בסדרה $\lambda_n$), יש <strong>בדיוק $n-1$ שורשים</strong> (אפסים) בתוך הקטע הפתוח $(a,b)$.
@@ -1326,7 +1330,7 @@
             <div class="space-y-4">
                 <div class="bg-slate-50 dark:bg-slate-900/50 p-4 rounded border border-slate-200 dark:border-slate-700">
                     <h4 class="font-bold text-red-600 dark:text-red-400 mb-2">מקרה 1: $\lambda < 0$ (נסמן $\lambda = -k^2$ כאשר $k>0$)</h4>
-                    <p class="text-sm text-slate-700 dark:text-slate-300">המשוואה הופכת ל-$y'' - k^2y = 0$. הפתרון הכללי מורכב מאקספוננטים ממשיים: $y = C_1 e^{kx} + C_2 e^{-kx}$ (או ב-$\cosh, \sinh$). מציבים את תנאי השפה. ברוב המוחלט של התרגילים, נקבל ש-$C_1=C_2=0$, ולכן $y \equiv 0$ ו<strong>אין</strong> ערכים עצמיים שליליים.</p>
+                    <p class="text-sm text-slate-700 dark:text-slate-300">המשוואה הופכת ל-$y'' - k^2y = 0$. הפתרון הכללי מורכב מאקספוננטים ממשיים: $y = C_1 e^{kx} + C_2 e^{-kx}$ (או ב-$\cosh, \sinh$). מציבים את תנאי השפה. ברוב המוחלט של התרגילים, נקבל ש-$C_1=C_2=0$, ולכן $y \equiv 0$ ואין ע״ע שליליים — <strong>אבל לא תמיד!</strong> בתנאי שפה מסוג רובין (למשל $y(0)+y&#39;(0)=0$) דווקא כן מתגלה ע״ע שלילי. אל תדלג על המקרה בלי לבדוק.</p>
                 </div>
                 <div class="bg-slate-50 dark:bg-slate-900/50 p-4 rounded border border-slate-200 dark:border-slate-700">
                     <h4 class="font-bold text-amber-600 dark:text-amber-400 mb-2">מקרה 2: $\lambda = 0$</h4>
@@ -1392,6 +1396,132 @@
             <div class="bg-amber-50 dark:bg-amber-900/20 border-r-4 border-amber-400 p-3 rounded-l-lg mt-4 text-sm text-amber-900 dark:text-amber-200">
                 <strong>מקור נפוץ לאיבוד נקודות:</strong> לעיתים קרובות מסתתר ע״ע "חבוי" יחיד מתחת למשפחה — לפעמים אפילו <strong>שלילי</strong> (למשל $\lambda_0=-1$ בתנאי שפה מסוג רובין). אל תניח שאין ע״ע שליליים לפני שביצעת את בדיקת האפסים.
             </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm p-6 border border-slate-200 dark:border-slate-700 transition-colors mt-6">
+            <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-4 border-b border-slate-100 dark:border-slate-700 pb-2">בעיית ש״ל מחזורית — ומה משתנה בה</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                <div class="bg-slate-50 dark:bg-slate-900/50 p-4 rounded border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-slate-200">
+                    <span class="font-bold text-blue-600 dark:text-blue-400 block mb-2">ההגדרה</span>
+                    המשוואה זהה, אך תנאי השפה הם
+                    $$y(a)=y(b),\qquad y'(a)=y'(b)$$
+                    ובנוסף דורשים על המקדמים: $p(a)=p(b)$, $p'(a)=p'(b)$, $q(a)=q(b)$, $r(a)=r(b)$.
+                </div>
+                <div class="bg-amber-50 dark:bg-amber-900/20 p-4 rounded border border-amber-200 dark:border-amber-800 text-slate-800 dark:text-amber-100">
+                    <span class="font-bold text-amber-700 dark:text-amber-300 block mb-2">מה שונה מהרגולרית</span>
+                    כאן <strong>כל הע״ע הם מריבוי 2</strong> (שתי פ״ע בת״ל לכל ע״ע), פרט לע״ע הקטן ביותר. זו הסיבה שאסור להחיל כאן את "ריבוי פשוט".
+                </div>
+            </div>
+            <div class="bg-blue-50 dark:bg-slate-900/50 p-3 rounded border border-blue-200 dark:border-slate-600 mt-4 text-sm text-slate-800 dark:text-slate-200">
+                <strong>הדוגמה הקנונית:</strong> $y''+\lambda y=0$ על $(-L,L)$ עם תנאים מחזוריים $\Leftarrow$ $\lambda_n=\left(\frac{n\pi}{L}\right)^2$ עם <em>שתי</em> פ״ע: $\cos\frac{n\pi x}{L}$ ו-$\sin\frac{n\pi x}{L}$. זו בדיוק <strong>מערכת פורייה הקלאסית</strong>.
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-3">💡 הסיווג "רגולרית / מחזורית / אחר" הוא סעיף מנוקד בפני עצמו במבחן — כדאי לדעת לנמק בשורה.</p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm p-6 border border-slate-200 dark:border-slate-700 transition-colors mt-6">
+            <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-4 border-b border-slate-100 dark:border-slate-700 pb-2">סד״פ: קבוע נרמול ופונקציות עצמיות מנורמלות</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                <div class="bg-slate-50 dark:bg-slate-900/50 p-4 rounded border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-slate-200">
+                    <span class="font-bold text-blue-600 dark:text-blue-400 block mb-2">1. מכפלה פנימית עם משקל</span>
+                    $$\langle f,g\rangle_r=\int_a^b f(x)\,g(x)\,r(x)\,dx$$
+                </div>
+                <div class="bg-slate-50 dark:bg-slate-900/50 p-4 rounded border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-slate-200">
+                    <span class="font-bold text-blue-600 dark:text-blue-400 block mb-2">2. קבוע הנרמול</span>
+                    $$c_n=\sqrt{\langle y_n,y_n\rangle_r}$$
+                </div>
+                <div class="bg-slate-50 dark:bg-slate-900/50 p-4 rounded border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-slate-200">
+                    <span class="font-bold text-blue-600 dark:text-blue-400 block mb-2">3. הפ״ע המנורמלת</span>
+                    $$\varphi_n(x)=\frac{1}{c_n}\,y_n(x)$$
+                </div>
+            </div>
+            <p class="mt-4 text-xs text-blue-700 dark:text-blue-300 font-bold bg-blue-50 dark:bg-slate-900/50 p-2 rounded">💡 טריק חישוב: ההצבה $t=$ הארגומנט של הסינוס/קוסינוס (למשל $t=n\ln x$) מכווצת כמעט תמיד את האינטגרל ל-$\int\sin^2 t\,dt$ — והמשקל $r(x)$ "בולע" בדיוק את הגורם שנוצר מ-$dx$.</p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm p-6 border border-slate-200 dark:border-slate-700 transition-colors mt-6">
+            <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-4 border-b border-slate-100 dark:border-slate-700 pb-2">משפט הפיתוח לטור בפונקציות עצמיות</h3>
+            <p class="text-sm text-slate-700 dark:text-slate-300 mb-3">אוסף הפ״ע של בעיית ש״ל הוא <strong>מערכת אורתוגונלית סגורה</strong>, ולכן כל פונקציה ניתנת לפיתוח לפיו:</p>
+            <div class="bg-slate-50 dark:bg-slate-900/50 p-4 rounded-lg text-center text-slate-800 dark:text-slate-200 text-sm overflow-x-auto">
+                $$f(x)\;\sim\;\sum_{n}\frac{\langle f,y_n\rangle_r}{\langle y_n,y_n\rangle_r}\,y_n(x)\;=\;\sum_{n}\langle f,\varphi_n\rangle_r\,\varphi_n(x)$$
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm mt-4">
+                <div class="bg-emerald-50 dark:bg-emerald-900/20 p-4 rounded border border-emerald-200 dark:border-emerald-800 text-slate-800 dark:text-emerald-100">
+                    <span class="font-bold text-emerald-700 dark:text-emerald-300 block mb-2">התכנסות נקודתית</span>
+                    עבור $f$ גזירה ברציפות למקוטעין, הטור מתכנס בכל נקודה אל
+                    $$\frac{f(x^+)+f(x^-)}{2}$$
+                    כלומר אל $f(x)$ עצמה בכל נקודת רציפות.
+                </div>
+                <div class="bg-amber-50 dark:bg-amber-900/20 p-4 rounded border border-amber-200 dark:border-amber-800 text-slate-800 dark:text-amber-100">
+                    <span class="font-bold text-amber-700 dark:text-amber-300 block mb-2">התכנסות במידה שווה</span>
+                    מובטחת <strong>רק אם</strong> $f$ גזירה פעמיים ברציפות <strong>וגם</strong> מקיימת את תנאי השפה של הבעיה.
+                </div>
+            </div>
+            <div class="bg-red-50 dark:bg-red-900/20 border-r-4 border-red-400 p-3 rounded-l-lg mt-4 text-sm text-red-900 dark:text-red-200">
+                <strong>הנימוק הקבוע במבחן לשלילת התכנסות במ״ש:</strong> הפ״ע מתאפסות בקצה הקטע, ולכן גם הטור מתאפס שם. אם $f$ עצמה <em>אינה</em> מתאפסת באותו קצה, הטור מתכנס לפונקציה לא רציפה $\Leftarrow$ ולכן <strong>אין</strong> התכנסות במידה שווה.
+            </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm p-6 border border-slate-200 dark:border-slate-700 transition-colors mt-6">
+            <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-4 border-b border-slate-100 dark:border-slate-700 pb-2">שלושת המקרים הפרטיים החשובים: $y''+\lambda y=0$</h3>
+            <p class="text-sm text-slate-700 dark:text-slate-300 mb-4">אלו המקרים שבהם $p=r=1,\ q=0$. סוג תנאי השפה הוא שקובע איזה טור קלאסי מתקבל:</p>
+            <div class="overflow-x-auto">
+                <table class="styled-table min-w-full text-sm text-right border border-slate-300 dark:border-slate-600">
+                    <thead class="bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-200">
+                        <tr>
+                            <th class="p-2 border border-slate-300 dark:border-slate-600">תנאי שפה</th>
+                            <th class="p-2 border border-slate-300 dark:border-slate-600">ע״ע ופ״ע</th>
+                            <th class="p-2 border border-slate-300 dark:border-slate-600">הטור והמקדמים</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 dark:divide-slate-700 text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800">
+                        <tr>
+                            <td class="p-2 border border-slate-300 dark:border-slate-600"><strong>דיריכלה</strong><br>$y(0)=y(L)=0$</td>
+                            <td class="p-2 border border-slate-300 dark:border-slate-600" dir="ltr">$\lambda_n=\left(\frac{n\pi}{L}\right)^2,\ n\ge 1$<br>$y_n=\sin\frac{n\pi x}{L}$</td>
+                            <td class="p-2 border border-slate-300 dark:border-slate-600"><strong>טור סינוסים</strong><br>$f\sim\sum b_n\sin\frac{n\pi x}{L}$, &nbsp; $b_n=\frac{2}{L}\int_0^L f\sin\frac{n\pi x}{L}dx$</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2 border border-slate-300 dark:border-slate-600"><strong>נוימן</strong><br>$y'(0)=y'(L)=0$</td>
+                            <td class="p-2 border border-slate-300 dark:border-slate-600" dir="ltr">$\lambda_n=\left(\frac{n\pi}{L}\right)^2,\ n\ge 0$<br>$y_n=\cos\frac{n\pi x}{L}$ &nbsp;(כולל $\lambda_0=0,\ y_0=1$)</td>
+                            <td class="p-2 border border-slate-300 dark:border-slate-600"><strong>טור קוסינוסים</strong><br>$f\sim\frac{a_0}{2}+\sum a_n\cos\frac{n\pi x}{L}$, &nbsp; $a_n=\frac{2}{L}\int_0^L f\cos\frac{n\pi x}{L}dx$</td>
+                        </tr>
+                        <tr class="bg-slate-50 dark:bg-slate-800/50">
+                            <td class="p-2 border border-slate-300 dark:border-slate-600"><strong>מחזורי</strong><br>על $[-L,L]$</td>
+                            <td class="p-2 border border-slate-300 dark:border-slate-600" dir="ltr">$\lambda_n=\left(\frac{n\pi}{L}\right)^2$ (ריבוי 2)<br>$\cos\frac{n\pi x}{L}$, $\sin\frac{n\pi x}{L}$</td>
+                            <td class="p-2 border border-slate-300 dark:border-slate-600"><strong>טור פורייה מלא</strong><br>$a_n,b_n=\frac{1}{L}\int_{-L}^{L}f\cdot\{\cos,\sin\}\frac{n\pi x}{L}dx$</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm p-6 border border-slate-200 dark:border-slate-700 transition-colors mt-6">
+            <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-2 border-b border-slate-100 dark:border-slate-700 pb-2">סימולטור: התכנסות הטור ותופעת גיבס</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">הזיזו את מספר האיברים $N$ וראו איך הסכום החלקי מתקרב ל-$f$. שימו לב ל<strong>קפיצות שנשארות בקצוות ובנקודות אי-רציפות</strong> — זו תופעת גיבס, וההמחשה החזותית לכך שאין התכנסות במידה שווה.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4 text-sm">
+                <div>
+                    <label class="block mb-1 font-bold text-slate-700 dark:text-slate-300">סוג הטור (תנאי שפה)</label>
+                    <select id="fsType" onchange="updateFourierSim()" class="w-full rounded-md border border-slate-300 dark:border-slate-600 dark:bg-slate-900 p-2 text-slate-800 dark:text-slate-100">
+                        <option value="sin">טור סינוסים (דיריכלה)</option>
+                        <option value="cos">טור קוסינוסים (נוימן)</option>
+                        <option value="full">טור פורייה מלא (מחזורי)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block mb-1 font-bold text-slate-700 dark:text-slate-300">הפונקציה $f$</label>
+                    <select id="fsFunc" onchange="updateFourierSim()" class="w-full rounded-md border border-slate-300 dark:border-slate-600 dark:bg-slate-900 p-2 text-slate-800 dark:text-slate-100">
+                        <option value="one">f(x) = 1</option>
+                        <option value="x">f(x) = x</option>
+                        <option value="step">פונקציית מדרגה</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block mb-1 font-bold text-slate-700 dark:text-slate-300">מספר איברים: <span id="fsNLabel" class="font-mono text-blue-600 dark:text-blue-400">10</span></label>
+                    <input id="fsN" type="range" min="1" max="120" value="10" oninput="updateFourierSim()" class="w-full mt-2">
+                </div>
+            </div>
+            <div class="chart-container rounded border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-900 shadow-inner w-full p-2">
+                <canvas id="fourierChart"></canvas>
+            </div>
+            <p id="fsNote" class="text-xs text-center mt-3 text-slate-600 dark:text-slate-400"></p>
         </div>
 
         <div class="bg-indigo-50 dark:bg-indigo-900/20 rounded-xl shadow-sm p-6 border border-indigo-200 dark:border-indigo-800/50 transition-colors mt-6 text-center">
@@ -1528,6 +1658,9 @@
         }
         if(tabId === 'fields') {
             setTimeout(initSlopeField, 100);
+        }
+        if(tabId === 'sturm') {
+            setTimeout(updateFourierSim, 100);
         }
     }
 
@@ -1787,6 +1920,109 @@
     }
 
     
+    // --- Fourier / eigenfunction expansion simulator (Gibbs) ---
+    let fourierChartInstance = null;
+
+    function fsTarget(kind, L){
+        if(kind === 'x')    return function(x){ return x; };
+        if(kind === 'step') return function(x){ return x < L/2 ? 1 : 0; };
+        return function(x){ return 1; };
+    }
+
+    function fsIntegrate(g, a, b, M){
+        const h = (b-a)/M;
+        let s = 0.5*(g(a)+g(b));
+        for(let i=1;i<M;i++) s += g(a+i*h);
+        return s*h;
+    }
+
+    function updateFourierSim(){
+        const canvas = document.getElementById('fourierChart');
+        if(!canvas) return;
+        const typeEl = document.getElementById('fsType');
+        const funcEl = document.getElementById('fsFunc');
+        const nEl    = document.getElementById('fsN');
+        if(!typeEl || !funcEl || !nEl) return;
+
+        const type = typeEl.value, kind = funcEl.value;
+        const N = parseInt(nEl.value, 10);
+        const lbl = document.getElementById('fsNLabel');
+        if(lbl) lbl.textContent = N;
+
+        const L = Math.PI;
+        const a = (type === 'full') ? -L : 0;
+        const b = L;
+        const f = fsTarget(kind, L);
+        const M = 1000;
+
+        let terms = [], a0 = 0;
+        if(type === 'sin'){
+            for(let n=1;n<=N;n++){
+                const bn = (2/L)*fsIntegrate(function(x){ return f(x)*Math.sin(n*Math.PI*x/L); }, 0, L, M);
+                terms.push((function(bn,n){ return function(x){ return bn*Math.sin(n*Math.PI*x/L); }; })(bn,n));
+            }
+        } else if(type === 'cos'){
+            a0 = (2/L)*fsIntegrate(f, 0, L, M);
+            for(let n=1;n<=N;n++){
+                const an = (2/L)*fsIntegrate(function(x){ return f(x)*Math.cos(n*Math.PI*x/L); }, 0, L, M);
+                terms.push((function(an,n){ return function(x){ return an*Math.cos(n*Math.PI*x/L); }; })(an,n));
+            }
+        } else {
+            a0 = (1/L)*fsIntegrate(f, -L, L, M);
+            for(let n=1;n<=N;n++){
+                const an = (1/L)*fsIntegrate(function(x){ return f(x)*Math.cos(n*Math.PI*x/L); }, -L, L, M);
+                const bn = (1/L)*fsIntegrate(function(x){ return f(x)*Math.sin(n*Math.PI*x/L); }, -L, L, M);
+                terms.push((function(an,bn,n){ return function(x){ return an*Math.cos(n*Math.PI*x/L)+bn*Math.sin(n*Math.PI*x/L); }; })(an,bn,n));
+            }
+        }
+
+        const S = function(x){ let v = a0/2; for(let i=0;i<terms.length;i++) v += terms[i](x); return v; };
+
+        const P = 600, sPts = [], fPts = [];
+        let maxF = 0, maxS = 0;
+        for(let i=0;i<=P;i++){
+            const x = a + (b-a)*i/P;
+            const sv = S(x), fv = f(x);
+            sPts.push({x:x, y:sv});
+            fPts.push({x:x, y:fv});
+            if(Math.abs(fv) > maxF) maxF = Math.abs(fv);
+            if(Math.abs(sv) > maxS) maxS = Math.abs(sv);
+        }
+
+        const isDark = document.documentElement.classList.contains('dark');
+        const gridColor = isDark ? '#334155' : '#e2e8f0';
+        const tickColor = isDark ? '#94a3b8' : '#64748b';
+
+        const note = document.getElementById('fsNote');
+        if(note){
+            const over = maxF > 1e-9 ? (maxS/maxF - 1)*100 : 0;
+            if(over > 1.5){
+                note.innerHTML = 'שיא הסכום החלקי חורג בכ-<strong>' + over.toFixed(1) + '%</strong> מעל $f$. החריגה הזאת <strong>לא נעלמת</strong> כשמגדילים את $N$ — היא רק נדחקת לקצה. זו בדיוק תופעת גיבס, ולכן אין התכנסות במידה שווה.';
+            } else {
+                note.innerHTML = 'הסכום החלקי עוקב אחרי $f$ ללא חריגה משמעותית — כאן ההתכנסות "נוחה". נסו את פונקציית המדרגה, או $f=1$ עם טור סינוסים, כדי לראות את גיבס.';
+            }
+            if(window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([note]);
+        }
+
+        if(fourierChartInstance) fourierChartInstance.destroy();
+        fourierChartInstance = new Chart(canvas.getContext('2d'), {
+            type: 'scatter',
+            data: { datasets: [
+                { data: fPts, borderColor: isDark ? '#94a3b8' : '#64748b', borderDash:[6,4], showLine:true, pointRadius:0, borderWidth:2, order:2 },
+                { data: sPts, borderColor: isDark ? '#60a5fa' : '#2563eb', showLine:true, pointRadius:0, borderWidth:2, order:1 }
+            ]},
+            options: {
+                responsive:true, maintainAspectRatio:false,
+                plugins:{ legend:{display:false}, tooltip:{enabled:false} },
+                scales:{
+                    x:{ type:'linear', min:a, max:b, grid:{color:gridColor}, ticks:{color:tickColor} },
+                    y:{ type:'linear', grid:{color:gridColor}, ticks:{color:tickColor} }
+                },
+                animation:{ duration:200 }
+            }
+        });
+    }
+
 // --- Slope Field Simulator ---
     let sfCanvas, sfCtx;
     const sfWidth = 600; const sfHeight = 400;
